@@ -21,6 +21,14 @@ export function FixPick() {
       <FlowBar title={t('fix.title')} progress={0.1} />
       <div className="flow__body flow__body--narrow">
         <h1 className="h2 flow__title">{t('fix.pickTitle')}</h1>
+        {candidates.length === 0 && (
+          <div className="empty-state">
+            <p>{t('fix.emptyTitle')}</p>
+            <Link to="/myaccount/orders" className="btn btn--secondary btn--hug">
+              {t('ret.toOrders')}
+            </Link>
+          </div>
+        )}
         <div className="pick-list">
           {candidates.map((item) => (
             <Link key={item.id} to={`/fix/${item.id}`} className="pick-row">

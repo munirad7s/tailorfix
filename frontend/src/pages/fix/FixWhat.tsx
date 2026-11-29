@@ -1,12 +1,13 @@
 import { Navigate, useNavigate, useParams } from 'react-router-dom'
 import { useI18n } from '../../i18n'
+import { useStore } from '../../store'
 import { isFixable, itemById } from '../../data/catalog'
 import { alterationsByCategory, alterationTotal, split } from '../../data/alterations'
 import { money } from '../../lib/format'
 import { FlowBar } from '../../components/Layout'
 import { ItemInfo, ItemThumb } from '../../components/ItemCard'
 import { Icon } from '../../components/Icon'
-import { useFix } from './context'
+import { fixGuard, useFix } from './context'
 import { AlterationGlyph } from './glyphs'
 
 export function PriceSplit({ total }: { total: number }) {
@@ -25,9 +26,12 @@ export function FixWhat() {
   const { itemId = '' } = useParams()
   const navigate = useNavigate()
   const { t, l, lang } = useI18n()
+  const store = useStore()
   const { alterations, setAlterations } = useFix()
   const item = itemById(itemId)
   if (!item || !isFixable(item)) return <Navigate to="/myaccount/orders" replace />
+  const guard = fixGuard(store, item, new Date())
+  if (guard) return <Navigate to={guard} replace />
 
   const options = alterationsByCategory[item.category]
   const chosen = alterations[item.id] ?? []

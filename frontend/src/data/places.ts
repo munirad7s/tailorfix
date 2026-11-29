@@ -86,12 +86,19 @@ export type TailorOffer = {
   factor: number
 }
 
+export function readyDate(place: Place, from: Date): Date {
+  const hours = tailorHours(place)
+  let day = addWorkingDays(from, tailorTurnaroundDays(place))
+  for (let i = 0; i < 7 && hours[day.getDay()].length === 0; i++) day = addDays(day, 1)
+  return day
+}
+
 export function tailorOffer(place: Place, now: Date): TailorOffer {
   const next = tailorSlots(place, now).find((s) => s.free)?.start ?? null
   return {
     place,
     nextSlot: next,
-    readyBy: next ? addWorkingDays(next, tailorTurnaroundDays(place)) : null,
+    readyBy: next ? readyDate(place, next) : null,
     openNow: isOpenAt(tailorHours(place), now),
     factor: tailorPriceFactor(place),
   }
@@ -148,12 +155,12 @@ export function sessions(place: Place, now: Date, horizonDays = 75): Session[] {
     }
   }
   return out
-    .filter((s) => s.end > now && s.start <= horizon)
+    .filter((s) => s.start > now && s.start <= horizon)
     .sort((a, b) => a.start.getTime() - b.start.getTime())
     .slice(0, 8)
     .map((s) => ({
       ...s,
       seatsLeft:
-        place.kind === 'repair' ? null : Math.max(1, Math.round(seededBetween(`${place.id}:${s.start.toISOString()}`, 0, 7))),
+        place.kind === 'repair' ? null : Math.max(2, Math.round(seededBetween(`${place.id}:${s.start.toISOString()}`, 0, 7))),
     }))
 }

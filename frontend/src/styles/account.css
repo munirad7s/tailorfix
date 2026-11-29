@@ -111,7 +111,7 @@
     grid-template-columns: 161px 1fr;
   }
   .order-block__items {
-    grid-template-columns: repeat(4, 200px);
+    grid-template-columns: repeat(4, minmax(0, 200px));
   }
 }
 

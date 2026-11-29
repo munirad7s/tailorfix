@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link, Navigate, useParams } from 'react-router-dom'
+import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
 import { useI18n } from '../../i18n'
 import { itemById } from '../../data/catalog'
 import { placeById } from '../../data/places'
@@ -15,6 +15,7 @@ import { Logo } from '../../components/Logo'
 export function FixDone() {
   const { itemId = '', bookingId = '' } = useParams()
   const { t, l, lang } = useI18n()
+  const navigate = useNavigate()
   const store = useStore()
   const booking = store.bookingById(bookingId)
   const item = itemById(itemId)
@@ -27,7 +28,7 @@ export function FixDone() {
 
   return (
     <div className="flow">
-      <FlowBar title={t('fix.title')} progress={1} onBack={() => history.length > 1 && history.back()} />
+      <FlowBar title={t('fix.title')} progress={1} onBack={() => navigate(`/myaccount/orders/${item.orderId}`)} />
       <div className="flow__body flow__body--narrow done">
         <div className="done__check">
           <svg viewBox="0 0 52 52" aria-hidden="true">
@@ -49,10 +50,12 @@ export function FixDone() {
         <div className="voucher">
           <div className="voucher__head">
             <Logo height={18} />
-            <span className="voucher__amount">{booking.covered ? money(booking.covered, lang) : t('fix.freeForYou')}</span>
+            <span className="voucher__amount">
+              {booking.covered ? money(booking.covered, lang) : place?.price && !place.priceEur ? l(place.price) : t('fix.freeForYou')}
+            </span>
           </div>
           <div className="voucher__body">
-            <Qr value={`https://zalando.de/make-it-fit/${booking.voucher}`} size={148} />
+            <Qr value={`ZALANDO MAKE IT FIT ${booking.voucher}`} size={148} />
             <div className="voucher__text">
               <p className="voucher__label">{t('done.voucher')}</p>
               <p className="voucher__code">{booking.voucher}</p>

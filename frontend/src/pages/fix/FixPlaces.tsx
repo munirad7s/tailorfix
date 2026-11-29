@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Navigate, useNavigate, useParams } from 'react-router-dom'
 import { useI18n } from '../../i18n'
+import { useStore } from '../../store'
 import type { StringKey } from '../../i18n/strings'
 import { itemById } from '../../data/catalog'
 import { alterationTotal, split } from '../../data/alterations'
@@ -13,7 +14,7 @@ import { FlowBar } from '../../components/Layout'
 import { MapView, type MapPoint } from '../../components/MapView'
 import { Icon } from '../../components/Icon'
 import { TravelLabel } from '../../components/Travel'
-import { useFix } from './context'
+import { fixGuard, useFix } from './context'
 
 type Mode = 'tailor' | 'repair' | 'class'
 
@@ -39,6 +40,7 @@ const KIND_LABEL: Record<PlaceKind, StringKey> = {
 export function FixPlaces({ mode }: { mode: Mode }) {
   const { itemId = '' } = useParams()
   const navigate = useNavigate()
+  const store = useStore()
   const { t, l, lang } = useI18n()
   const { alterations, origin, locate, locating } = useFix()
   const item = itemById(itemId)
@@ -47,6 +49,7 @@ export function FixPlaces({ mode }: { mode: Mode }) {
   const [openOnly, setOpenOnly] = useState(false)
   const [route, setRoute] = useState<Array<[number, number]> | null>(null)
   const [routed, setRouted] = useState<Record<string, number>>({})
+  const [notice, setNotice] = useState<string | null>(null)
   const listRef = useRef<HTMLDivElement>(null)
   const now = useMemo(() => new Date(), [])
 
@@ -92,9 +95,14 @@ export function FixPlaces({ mode }: { mode: Mode }) {
 
   const visible = useMemo(() => {
     const list = rows.filter((r) => !openOnly || r.openNow)
-    const far = (r: Row) => (r.travel.minutes > 30 ? 1 : 0)
+    const day = 86400000
+    const soonScore = (r: Row) => Math.floor(r.sortSoon / day) + (r.travel.minutes > 40 ? 2 : 0)
     list.sort((a, b) =>
-      sort === 'near' ? a.travel.minutes - b.travel.minutes : far(a) - far(b) || a.sortSoon - b.sortSoon || a.travel.minutes - b.travel.minutes,
+      sort === 'near'
+        ? a.travel.km - b.travel.km
+        : mode === 'tailor'
+          ? soonScore(a) - soonScore(b) || a.travel.minutes - b.travel.minutes
+          : a.sortSoon - b.sortSoon || a.travel.km - b.travel.km,
     )
     return list
   }, [rows, sort, openOnly])
@@ -122,6 +130,8 @@ export function FixPlaces({ mode }: { mode: Mode }) {
   }, [selectedId, origin])
 
   if (!item) return <Navigate to="/myaccount/orders" replace />
+  const guard = fixGuard(store, item, new Date())
+  if (guard) return <Navigate to={guard} replace />
   if (mode === 'tailor' && !chosen.length) return <Navigate to={`/fix/${item.id}`} replace />
 
   const select = (id: string, fromMap: boolean) => {
@@ -148,10 +158,17 @@ export function FixPlaces({ mode }: { mode: Mode }) {
             selectedId={selectedId}
             route={route}
             onSelect={(id) => select(id, true)}
-            onLocate={() => void locate()}
+            onLocate={() =>
+              void locate().then((ok) => {
+                setNotice(ok ? t('places.locateOk') : t('places.locateFailed'))
+                window.setTimeout(() => setNotice(null), 3200)
+              })
+            }
+            zoomLabels={[t('a11y.zoomIn'), t('a11y.zoomOut')]}
             locateLabel={locating ? '…' : t('places.locate')}
             fitOrigin={selected?.travel.mode === 'tram'}
           />
+          {notice && <div className="map-notice">{notice}</div>}
           {selected && (
             <div className="map-card">
               <div className="map-card__text">

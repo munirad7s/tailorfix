@@ -32,7 +32,7 @@ function expandDays(spec: string): number[] {
 function parse(raw: string): WeekHours | null {
   const week: WeekHours = Array.from({ length: 7 }, () => [])
   let matched = false
-  for (const rule of raw.split(';')) {
+  for (const rule of raw.split(/;|(?<=\d),\s*(?=(?:Mo|Tu|We|Th|Fr|Sa|Su|PH)\b)/).filter(Boolean)) {
     const match = rule.trim().match(/^([A-Za-z,\- ]+?)\s+(off|closed|[\d:,\- ]+)$/)
     if (!match) continue
     const days = expandDays(match[1].replace(/\s/g, '').replace(/,?PH/, ''))
@@ -45,7 +45,7 @@ function parse(raw: string): WeekHours | null {
       .map((r) => r.trim().split('-'))
       .filter((r) => r.length === 2)
       .map(([a, b]) => [toMinutes(a), toMinutes(b)] as [number, number])
-    for (const d of days) week[d] = ranges
+    for (const d of days) week[d] = [...week[d], ...ranges]
     matched = matched || ranges.length > 0
   }
   return matched ? week : null

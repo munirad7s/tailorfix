@@ -1,12 +1,14 @@
 import { useEffect } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { useI18n } from '../../i18n'
+import { useStore } from '../../store'
 import type { StringKey } from '../../i18n/strings'
 import { itemById } from '../../data/catalog'
 import { nextSession } from '../../lib/offers'
 import { relativeDay, time } from '../../lib/format'
 import { FlowBar } from '../../components/Layout'
 import { prefetchMap } from './prefetch'
+import { fixGuard } from './context'
 import { Icon } from '../../components/Icon'
 
 const TILES: Array<{ to: string; title: StringKey; meta: StringKey; image: string; kind?: 'repair' | 'class' }> = [
@@ -17,10 +19,13 @@ const TILES: Array<{ to: string; title: StringKey; meta: StringKey; image: strin
 
 export function FixDiy() {
   const { itemId = '' } = useParams()
+  const store = useStore()
   const { t, lang } = useI18n()
   useEffect(prefetchMap, [])
   const item = itemById(itemId)
   if (!item) return <Navigate to="/myaccount/orders" replace />
+  const guard = fixGuard(store, item, new Date())
+  if (guard) return <Navigate to={guard} replace />
   const now = new Date()
 
   return (

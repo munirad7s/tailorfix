@@ -83,16 +83,21 @@ export function ReturnsPage() {
               )
             })}
           </div>
-          {open === entry.id ? (
+          {entry.method === 'pickup' ? (
+            <p className="small">{t('ret.done.pickup')}</p>
+          ) : open === entry.id ? (
             <div className="return-record__code">
-              <Qr value={`ZALANDO-RETURN-${entry.id}`} size={168} />
-              <p className="muted small">{t('ret.method.qrInfo')}</p>
+              <Qr value={`ZALANDO RETURN ${entry.id}`} size={168} />
+              <p className="muted small">{entry.method === 'label' ? t('ret.done.label') : t('ret.method.qrInfo')}</p>
             </div>
           ) : (
             <button className="btn btn--secondary btn--hug" onClick={() => setOpen(entry.id)}>
               {t('returns.code')}
             </button>
           )}
+          <button className="text-link" onClick={() => store.cancelReturn(entry.id)}>
+            {t('returns.cancel')}
+          </button>
         </section>
       ))}
     </AccountLayout>

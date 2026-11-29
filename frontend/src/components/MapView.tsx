@@ -21,9 +21,10 @@ type Props = {
   onLocate?: () => void
   locateLabel?: string
   fitOrigin?: boolean
+  zoomLabels?: [string, string]
 }
 
-export function MapView({ points, origin, selectedId, route, onSelect, onLocate, locateLabel, fitOrigin }: Props) {
+export function MapView({ points, origin, selectedId, route, onSelect, onLocate, locateLabel, fitOrigin, zoomLabels = ['Zoom in', 'Zoom out'] }: Props) {
   const container = useRef<HTMLDivElement>(null)
   const mapRef = useRef<MLMap | null>(null)
   const markers = useRef(new Map<string, Marker>())
@@ -198,10 +199,10 @@ export function MapView({ points, origin, selectedId, route, onSelect, onLocate,
           </button>
         )}
         <div className="map__zoom">
-          <button className="map__btn" aria-label="Zoom in" onClick={() => mapRef.current?.zoomIn()}>
+          <button className="map__btn" aria-label={zoomLabels[0]} onClick={() => mapRef.current?.zoomIn()}>
             +
           </button>
-          <button className="map__btn" aria-label="Zoom out" onClick={() => mapRef.current?.zoomOut()}>
+          <button className="map__btn" aria-label={zoomLabels[1]} onClick={() => mapRef.current?.zoomOut()}>
             −
           </button>
         </div>

@@ -4,12 +4,11 @@ import { useI18n } from '../../i18n'
 import { itemById } from '../../data/catalog'
 import { alterationsByCategory, split } from '../../data/alterations'
 import {
-  addWorkingDays,
   placeById,
+  readyDate,
   sessions,
   tailorPriceFactor,
   tailorSlots,
-  tailorTurnaroundDays,
 } from '../../data/places'
 import { estimateTravel } from '../../lib/geo'
 import { addDays, money, relativeDay, shortDate, startOfDay, time, weekdayShort } from '../../lib/format'
@@ -17,7 +16,7 @@ import { useStore } from '../../store'
 import { FlowBar } from '../../components/Layout'
 import { ItemThumb } from '../../components/ItemCard'
 import { Icon } from '../../components/Icon'
-import { useFix } from './context'
+import { fixGuard, useFix } from './context'
 import { TravelLabel } from '../../components/Travel'
 
 export function FixBook() {
@@ -47,8 +46,11 @@ export function FixBook() {
   const [agreed, setAgreed] = useState(false)
 
   if (!item || !place) return <Navigate to="/myaccount/orders" replace />
+  const guard = fixGuard(store, item, now)
+  if (guard) return <Navigate to={guard} replace />
   const isTailor = place.kind === 'tailor'
   const chosen = alterations[item.id] ?? []
+  if (isTailor && !chosen.length) return <Navigate to={`/fix/${item.id}`} replace />
   const factor = isTailor ? tailorPriceFactor(place) : 1
   const lines = isTailor
     ? alterationsByCategory[item.category].filter((a) => chosen.includes(a.id)).map((a) => ({ label: l(a.label), amount: Math.round(a.price * factor) }))
@@ -57,7 +59,7 @@ export function FixBook() {
       : []
   const total = lines.reduce((s, x) => s + x.amount, 0)
   const s = split(total)
-  const readyBy = isTailor && slot ? addWorkingDays(slot, tailorTurnaroundDays(place)) : null
+  const readyBy = isTailor && slot ? readyDate(place, slot) : null
   const session = diySessions[sessionIndex]
   const daySlots = day ? slots.filter((x) => x.free && startOfDay(x.start).getTime() === day.getTime()) : []
   const ready = (isTailor ? !!slot : !!session) && agreed
@@ -100,13 +102,14 @@ export function FixBook() {
           {isTailor ? (
             <>
               <h2 className="h4 book-label">{t('book.when')}</h2>
-              <div className="day-strip" role="listbox">
+              <div className="day-strip">
                 {days.map((d) => {
                   const on = day?.getTime() === d.getTime()
                   return (
                     <button
                       key={d.toISOString()}
                       className={`day-pill${on ? ' is-active' : ''}`}
+                      aria-pressed={on}
                       onClick={() => {
                         setDay(d)
                         setSlot(null)
@@ -123,7 +126,7 @@ export function FixBook() {
                   {daySlots.map((x) => {
                     const on = slot?.getTime() === x.start.getTime()
                     return (
-                      <button key={x.start.toISOString()} className={`slot${on ? ' is-active' : ''}`} onClick={() => setSlot(x.start)}>
+                      <button key={x.start.toISOString()} className={`slot${on ? ' is-active' : ''}`} aria-pressed={on} onClick={() => setSlot(x.start)}>
                         {time(x.start, lang)}
                       </button>
                     )

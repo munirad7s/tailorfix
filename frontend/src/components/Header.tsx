@@ -105,7 +105,7 @@ export function Header() {
           <Actions />
         </div>
         <div className="header__row header__row--nav">
-          <nav className="header__cats" aria-label="Categories">
+          <nav className="header__cats" aria-label={t('a11y.categories')}>
             {CATEGORIES.map((key) => (
               <span key={key} className="cat-link">
                 {t(key)}

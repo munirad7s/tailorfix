@@ -23,7 +23,7 @@ export type ReturnEntry = {
   orderId: string
   itemIds: string[]
   reasons: Record<string, string>
-  method: 'qr' | 'label'
+  method: 'qr' | 'label' | 'pickup'
   carrier: string
   createdAt: string
 }
@@ -53,7 +53,13 @@ const SEED: Persisted = {
 
 function load(): Persisted {
   const params = new URLSearchParams(window.location.search)
-  if (params.has('reset')) localStorage.removeItem(STATE_KEY)
+  if (params.has('reset')) {
+    for (const key of Object.keys(localStorage)) if (key.startsWith('tfx-') && key !== 'tfx-lang') localStorage.removeItem(key)
+    for (const key of Object.keys(sessionStorage)) if (key.startsWith('tfx-') && key !== 'tfx-nudge') sessionStorage.removeItem(key)
+    params.delete('reset')
+    const query = params.toString()
+    window.history.replaceState(null, '', window.location.pathname + (query ? `?${query}` : ''))
+  }
   try {
     const raw = localStorage.getItem(STATE_KEY)
     return raw ? { ...SEED, ...JSON.parse(raw) } : SEED
@@ -84,6 +90,7 @@ type Store = Persisted & {
   book: (booking: Omit<Booking, 'id' | 'voucher' | 'createdAt'>) => Booking
   completeDiy: (itemId: string, alterations: string[]) => Booking
   registerReturn: (entry: Omit<ReturnEntry, 'id' | 'createdAt'>) => ReturnEntry
+  cancelReturn: (id: string) => void
   bookingById: (id: string) => Booking | undefined
   returnById: (id: string) => ReturnEntry | undefined
 }
@@ -104,7 +111,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       ...s,
       bookings: [...s.bookings, booking],
       items: { ...s.items, [booking.itemId]: { status: 'fixing', bookingId: booking.id } },
-      fixes: s.fixes + (s.items[booking.itemId]?.status === 'fixing' ? 0 : 1),
+      fixes: s.fixes + ((s.items[booking.itemId]?.status ?? 'delivered') === 'delivered' ? 1 : 0),
     }))
     return booking
   }, [])
@@ -124,7 +131,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       ...s,
       bookings: [...s.bookings, booking],
       items: { ...s.items, [itemId]: { status: 'fixed', bookingId: booking.id } },
-      fixes: s.fixes + (s.items[itemId]?.status === 'fixing' || s.items[itemId]?.status === 'fixed' ? 0 : 1),
+      fixes: s.fixes + ((s.items[itemId]?.status ?? 'delivered') === 'delivered' ? 1 : 0),
     }))
     return booking
   }, [])
@@ -139,6 +146,16 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     return entry
   }, [])
 
+  const cancelReturn = useCallback((id: string) => {
+    setState((s) => {
+      const entry = s.returns.find((r) => r.id === id)
+      if (!entry) return s
+      const items = { ...s.items }
+      for (const itemId of entry.itemIds) items[itemId] = { status: 'delivered' }
+      return { ...s, returns: s.returns.filter((r) => r.id !== id), items }
+    })
+  }, [])
+
   const value = useMemo<Store>(
     () => ({
       ...state,
@@ -147,10 +164,11 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       book,
       completeDiy,
       registerReturn,
+      cancelReturn,
       bookingById: (id) => state.bookings.find((b) => b.id === id),
       returnById: (id) => state.returns.find((r) => r.id === id),
     }),
-    [state, nudge, book, completeDiy, registerReturn],
+    [state, nudge, book, completeDiy, registerReturn, cancelReturn],
   )
 
   return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>

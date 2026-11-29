@@ -1,6 +1,7 @@
 import { useEffect, useMemo } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { useI18n } from '../../i18n'
+import { useStore } from '../../store'
 import { itemById } from '../../data/catalog'
 import { alterationTotal } from '../../data/alterations'
 import { tailorOffers } from '../../lib/offers'
@@ -8,17 +9,20 @@ import { shortDate } from '../../lib/format'
 import { FlowBar } from '../../components/Layout'
 import { prefetchMap } from './prefetch'
 import { Icon } from '../../components/Icon'
-import { useFix } from './context'
+import { fixGuard, useFix } from './context'
 import { PriceSplit } from './FixWhat'
 
 export function FixHow() {
   const { itemId = '' } = useParams()
+  const store = useStore()
   const { t, lang } = useI18n()
   useEffect(prefetchMap, [])
   const { alterations, origin } = useFix()
   const item = itemById(itemId)
   const offers = useMemo(() => tailorOffers(origin, new Date()), [origin])
   if (!item) return <Navigate to="/myaccount/orders" replace />
+  const guard = fixGuard(store, item, new Date())
+  if (guard) return <Navigate to={guard} replace />
   const chosen = alterations[item.id] ?? []
   if (!chosen.length) return <Navigate to={`/fix/${item.id}`} replace />
 

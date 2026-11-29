@@ -28,7 +28,7 @@ export function OrderDetail() {
 
   return (
     <AccountLayout active="/myaccount/orders">
-      <nav className="breadcrumb" aria-label="Breadcrumb">
+      <nav className="breadcrumb" aria-label={t('a11y.breadcrumb')}>
         <Link to="/myaccount">{t('account.overview')}</Link>
         <Icon name="chevronRight" size={16} />
         <Link to="/myaccount/orders">{t('account.orders')}</Link>

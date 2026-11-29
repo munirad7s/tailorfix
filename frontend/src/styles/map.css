@@ -340,3 +340,19 @@
     width: 400px;
   }
 }
+
+.map-notice {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 64px;
+  z-index: 3;
+  width: fit-content;
+  max-width: calc(100% - 76px);
+  padding: 8px 14px;
+  border-radius: var(--z-radius-pill);
+  background: var(--z-black);
+  color: var(--z-white);
+  font: 650 13px/18px var(--z-font);
+  animation: rise 0.3s var(--ease-out) both;
+}

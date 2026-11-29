@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { useI18n } from '../i18n'
 import { isFixable, itemById, orderById, orderDates, orders } from '../data/catalog'
@@ -48,14 +48,20 @@ export function ReturnFlow() {
   useScrollTop(step)
 
   const offer = useMemo(() => fastestTailor(HOME, now), [now])
+  const offerTimer = useRef<number | undefined>(undefined)
+  useEffect(() => () => window.clearTimeout(offerTimer.current), [])
 
-  const toggle = (id: string) => setSelected((s) => (s.includes(id) ? s.filter((x) => x !== id) : [...s, id]))
+  const toggle = (id: string) => {
+    if (selected.includes(id)) window.clearTimeout(offerTimer.current)
+    setSelected((s) => (s.includes(id) ? s.filter((x) => x !== id) : [...s, id]))
+  }
 
   const chooseReason = (itemId: string, reasonId: string) => {
     setReasonFor((r) => ({ ...r, [itemId]: reasonId }))
     if (reasonById(reasonId)?.fixable && isFixable(itemById(itemId)!) && !offered.includes(itemId)) {
       setOffered((o) => [...o, itemId])
-      window.setTimeout(() => setOfferFor(itemId), 220)
+      window.clearTimeout(offerTimer.current)
+      offerTimer.current = window.setTimeout(() => setOfferFor(itemId), 220)
     }
   }
 
@@ -66,6 +72,8 @@ export function ReturnFlow() {
       setShowErrors(true)
       return
     }
+    window.clearTimeout(offerTimer.current)
+    setShowErrors(false)
     setStep('method')
   }
 
@@ -80,7 +88,7 @@ export function ReturnFlow() {
         orderId: orderOf,
         itemIds: selected,
         reasons: reasonFor,
-        method: method === 'label' ? 'label' : 'qr',
+        method,
         carrier: method === 'pickup' ? 'DHL' : 'DHL · Hermes',
       }),
     )
@@ -101,7 +109,7 @@ export function ReturnFlow() {
         {cta}
       </button>
       <button className="text-link" onClick={() => (step === 'method' ? setStep('items') : navigate(-1))}>
-        {t('ret.cancel')}
+        {step === 'method' ? t('ret.back') : t('ret.cancel')}
       </button>
     </aside>
   )
@@ -119,6 +127,14 @@ export function ReturnFlow() {
               {t('ret.policy')} <Icon name="arrowRight" size={16} />
             </span>
           </div>
+          {eligible.length === 0 ? (
+            <div className="empty-state">
+              <p>{t('ret.emptyTitle')}</p>
+              <Link to="/myaccount/orders" className="btn btn--secondary btn--hug">
+                {t('ret.toOrders')}
+              </Link>
+            </div>
+          ) : (
           <div className="return-layout">
             <div className="return-card-list">
               {showErrors && !selected.length && <p className="field-error">{t('ret.selectItem')}</p>}
@@ -187,6 +203,7 @@ export function ReturnFlow() {
             </div>
             {summary(t('ret.next'), next)}
           </div>
+          )}
         </>
       )}
 
@@ -225,11 +242,20 @@ export function ReturnFlow() {
             </svg>
           </div>
           <h1 className="h2">{t('ret.done.created')}</h1>
-          <p>{t('ret.done.dropOff', { date: numericDate(dropOffBy, lang) })}</p>
+          {method === 'pickup' ? (
+            <p>{t('ret.done.pickup')}</p>
+          ) : (
+            <p>{t('ret.done.dropOff', { date: numericDate(dropOffBy, lang) })}</p>
+          )}
           {method !== 'pickup' && (
             <div className="voucher voucher--plain">
-              <Qr value={`ZALANDO-RETURN-${entry.id}`} size={176} />
-              <p className="muted small">{t('ret.method.qrInfo')}</p>
+              <Qr value={`ZALANDO RETURN ${entry.id}`} size={176} />
+              <p className="muted small">{method === 'label' ? t('ret.done.label') : t('ret.method.qrInfo')}</p>
+              {method === 'label' && (
+                <button className="btn btn--secondary btn--hug" onClick={() => window.print()}>
+                  {t('ret.done.print')}
+                </button>
+              )}
             </div>
           )}
           <p className="muted small">{t('ret.done.refund')}</p>

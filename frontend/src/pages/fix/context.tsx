@@ -1,5 +1,15 @@
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react'
 import { HOME, distanceKm, type LngLat } from '../../lib/geo'
+import { orderById, orderDates, type Item } from '../../data/catalog'
+import type { useStore } from '../../store'
+
+export function fixGuard(store: ReturnType<typeof useStore>, item: Item, now: Date): string | null {
+  const state = store.itemState(item.id)
+  if (state.status === 'fixing') return `/fix/${item.id}/done/${state.bookingId}`
+  const order = orderById(item.orderId)
+  if (state.status !== 'delivered' || !order || !orderDates(order, now).returnOpen) return `/myaccount/orders/${item.orderId}`
+  return null
+}
 
 type FixState = {
   alterations: Record<string, string[]>

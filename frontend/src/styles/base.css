@@ -581,6 +581,9 @@ input:checked + .radio::after {
   padding: var(--z-space-m) var(--z-space-s) calc(var(--z-space-m) + env(safe-area-inset-bottom));
   animation: sheet-up 0.42s var(--ease-out) both;
 }
+.sheet:focus {
+  outline: none;
+}
 .sheet__grip {
   display: block;
   width: 40px;
@@ -653,5 +656,22 @@ input:checked + .radio::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+.empty-state {
+  display: grid;
+  justify-items: start;
+  gap: var(--z-space-s);
+  padding: var(--z-space-m);
+  border: 1px solid var(--z-divider);
+}
+@media print {
+  .header,
+  .footer,
+  .flowbar,
+  .return-summary,
+  .btn {
+    display: none !important;
   }
 }

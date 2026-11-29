@@ -96,10 +96,11 @@ export function BackLink({ to, label }: { to: string; label: string }) {
 
 export function FlowBar({ title, onBack, progress }: { title: string; onBack?: () => void; progress?: number }) {
   const navigate = useNavigate()
+  const { t } = useI18n()
   return (
     <div className="flowbar">
       <div className="flowbar__inner">
-        <button className="icon-btn" aria-label="Back" onClick={onBack ?? (() => navigate(-1))}>
+        <button className="icon-btn" aria-label={t('a11y.back')} onClick={onBack ?? (() => navigate(-1))}>
           <Icon name="chevronLeft" />
         </button>
         <span className="flowbar__title">{title}</span>

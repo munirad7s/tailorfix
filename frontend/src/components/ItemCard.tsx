@@ -103,7 +103,9 @@ export function FitActions({ item, returnOpen, compact = false }: { item: Item; 
         {t('item.makeItFit')}
       </Link>
     ) : (
-      <span className="text-link text-link--muted">{t('orders.reviewItem')}</span>
+      <Link to={`/fix/${item.id}`} className="text-link">
+        {t('item.makeItFit')}
+      </Link>
     )
   }
   return strong ? (
