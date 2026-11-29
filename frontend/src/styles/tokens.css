@@ -1,0 +1,71 @@
+:root {
+  --z-black: #000000;
+  --z-white: #ffffff;
+  --z-text-secondary: #5c6169;
+  --z-sale: #da0410;
+  --z-brand: #ff4c00;
+  --z-subtle: #f1f1f1;
+  --z-hover: #d2d8dd;
+  --z-pressed: #b9c0c6;
+  --z-divider: #d2d8dd;
+  --z-overlay: rgba(0, 0, 0, 0.5);
+  --z-selected: rgba(0, 0, 0, 0.1);
+
+  --z-font: 'Zalando Sans', 'ZalandoSans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --z-w-regular: 400;
+  --z-w-heading: 520;
+  --z-w-bold: 650;
+
+  --z-radius-s: 4px;
+  --z-radius-m: 8px;
+  --z-radius-l: 12px;
+  --z-radius-pill: 9984px;
+
+  --z-space-3xs: 4px;
+  --z-space-2xs: 8px;
+  --z-space-xs: 12px;
+  --z-space-s: 16px;
+  --z-space-m: 24px;
+  --z-space-l: 36px;
+  --z-space-xl: 48px;
+  --z-space-2xl: 64px;
+
+  --z-content: 1216px;
+  --z-margin: 12px;
+  --z-control: 48px;
+  --z-row: 56px;
+
+  --z-ring-1: inset 0 0 0 1px var(--z-black);
+  --z-ring-2: inset 0 0 0 2px var(--z-black);
+  --z-ring-subtle: inset 0 0 0 1px var(--z-divider);
+
+  --h1: 520 26px/30px var(--z-font);
+  --h1-ls: -0.1px;
+  --h2: 520 22px/26px var(--z-font);
+  --h3: 520 20px/24px var(--z-font);
+  --h4: 520 18px/22px var(--z-font);
+  --h5: 520 16px/20px var(--z-font);
+  --body: 400 16px/24px var(--z-font);
+  --body-s: 400 14px/20px var(--z-font);
+  --body-xs: 400 12px/16px var(--z-font);
+  --label: 650 16px/24px var(--z-font);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --z-margin: 24px;
+  }
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --z-margin: 32px;
+    --h1: 520 38px/44px var(--z-font);
+    --h1-ls: -0.2px;
+    --h2: 520 30px/34px var(--z-font);
+    --h3: 520 24px/30px var(--z-font);
+    --h4: 520 20px/24px var(--z-font);
+  }
+}

@@ -1,0 +1,908 @@
+[
+ {
+  "id": "osm-n10578327280",
+  "kind": "tailor",
+  "name": "Änderungsschneiderei",
+  "city": "Fürth",
+  "address": "Vacher Straße 429, 90768 Fürth",
+  "lat": 49.521854,
+  "lon": 10.963612,
+  "hours": null,
+  "phone": null,
+  "website": null
+ },
+ {
+  "id": "osm-n1119351438",
+  "kind": "tailor",
+  "name": "Änderungsschneiderei",
+  "city": "Fürth",
+  "address": "Königstraße 43, 90762 Fürth",
+  "lat": 49.479159,
+  "lon": 10.986711,
+  "hours": "Mo-Fr 10:00-17:00; Sa 10:00-13:00; PH off",
+  "phone": "+49 911 9712666",
+  "website": null
+ },
+ {
+  "id": "osm-n1203813834",
+  "kind": "tailor",
+  "name": "Mehos Änderungsschneiderei",
+  "city": "Erlangen",
+  "address": "Luitpoldstraße 26, Erlangen",
+  "lat": 49.596998,
+  "lon": 11.016982,
+  "hours": "Mo-Fr 09:00-12:30,13:00-18:00; Sa 09:00-14:00; Su,PH off",
+  "phone": null,
+  "website": null
+ },
+ {
+  "id": "osm-n1204089733",
+  "kind": "tailor",
+  "name": "Tailor Shop Erlangen Änderungsschneiderei",
+  "city": "Erlangen",
+  "address": "Friedrichstraße 39, 91054 Erlangen",
+  "lat": 49.595994,
+  "lon": 11.009707,
+  "hours": "Tu-Th 09:00-15:30; Mo 09:30-15:30; Fr 09:00-13:00; Sa 10:00-15:30",
+  "phone": null,
+  "website": null
+ },
+ {
+  "id": "osm-n12457126413",
+  "kind": "tailor",
+  "name": "Harula T.",
+  "city": "Nürnberg",
+  "address": "Lorenzer Straße 21, Nürnberg",
+  "lat": 49.45019,
+  "lon": 11.082064,
+  "hours": "Mo-Fr 09:00-18:00",
+  "phone": null,
+  "website": null
+ },
+ {
+  "id": "osm-n12457165312",
+  "kind": "tailor",
+  "name": "Emilli's Boutique und Änderungsschneiderei",
+  "city": "Nürnberg",
+  "address": "Schlotfegergasse 1, Nürnberg",
+  "lat": 49.44984,
+  "lon": 11.067536,
+  "hours": "Tu, We 10:00-17:00; Th-Sa 10:00-18:00",
+  "phone": "+4917662777321",
+  "website": null
+ },
+ {
+  "id": "osm-n12804549863",
+  "kind": "tailor",
+  "name": "Änderungsschneiderei Turhan",
+  "city": "Nürnberg",
+  "address": "Rothenburger Straße, 90431 Nürnberg",
+  "lat": 49.441147,
+  "lon": 11.034829,
+  "hours": null,
+  "phone": null,
+  "website": null
+ },
+ {
+  "id": "osm-n1540461425",
+  "kind": "tailor",
+  "name": "Änderungsschneiderei Katharina Vodolin",
+  "city": "Nürnberg",
+  "address": "Hummelsteiner Weg 49, 90459 Nürnberg",
+  "lat": 49.440576,
+  "lon": 11.085336,
+  "hours": "Mo-Fr 10:00-12:00,14:00-17:00; Sa 10:00-12:00; Su off",
+  "phone": null,
+  "website": null
+ },
+ {
+  "id": "osm-n2090125655",
+  "kind": "tailor",
+  "name": "Änderungs-Schneiderei Samara",
+  "city": "Nürnberg",
+  "address": "Pilotystraße 66, 90408 Nürnberg",
+  "lat": 49.465067,
+  "lon": 11.073378,
+  "hours": "Mo-We 13:00-19:00; Th,Fr 09:00-15:00",
+  "phone": null,
+  "website": null
+ },
+ {
+  "id": "osm-n2093936571",
+  "kind": "tailor",
+  "name": "Änderungs-Schneiderei",
+  "city": "Nürnberg",
+  "address": "Juvenellstraße 7, 90408 Nürnberg",
+  "lat": 49.465661,
+  "lon": 11.07035,
+  "hours": "Mo 10:00-15:00; Tu 12:00-18:00; We,Th 10:00-15:00; Sa 10:00-12:00; Fr,Su,PH off",
+  "phone": null,
+  "website": null
+ },
+ {
+  "id": "osm-n2094694884",
+  "kind": "tailor",
+  "name": "Änderungsschneiderei",
+  "city": "Nürnberg",
+  "address": "Frankenstraße 197, 90461 Nürnberg",
+  "lat": 49.430445,
+  "lon": 11.092741,
+  "hours": null,
+  "phone": null,
+  "website": null
+ },
+ {
+  "id": "osm-n3452742070",
+  "kind": "tailor",
+  "name": "Naht & Tat",
+  "city": "Nürnberg",
+  "address": "Peterstraße 3, Nürnberg",
+  "lat": 49.444919,
+  "lon": 11.09789,
+  "hours": "Mo 11:00-18:00",
+  "phone": "+49 911 43312152",
+  "website": "https://naht-und-tat.de/"
+ },
+ {
+  "id": "osm-n360721348",
+  "kind": "tailor",
+  "name": "Änderungsschneiderei Textilreinigung",
+  "city": "Nürnberg",
+  "address": "Vordere Bleiweißstraße, 90461 Nürnberg",
+  "lat": 49.442265,
+  "lon": 11.093669,
+  "hours": "Mo-Fr 08:30-19:00; Sa 09:30-13:00",
+  "phone": null,
+  "website": null
+ },
+ {
+  "id": "osm-n3673254077",
+  "kind": "tailor",
+  "name": "Änderungs-Atelier Rita Illing",
+  "city": "Nürnberg",
+  "address": "Deichslerstraße 27, 90489 Nürnberg",
+  "lat": 49.459373,
+  "lon": 11.101276,
+  "hours": "Tu 09:00-12:30, Mo,Tu 14:00-18:00, Th,Fr 09:30-12:30,14:00-18:00",
+  "phone": "+49 911 533925",
+  "website": null
+ },
+ {
+  "id": "osm-n3997968459",
+  "kind": "tailor",
+  "name": "Stoff Bauer",
+  "city": "Nürnberg",
+  "address": "Kirchenweg 14, 90419 Nürnberg",
+  "lat": 49.462241,
+  "lon": 11.067955,
+  "hours": "Mo-Fr 09:00-18:00; Sa 09:00-13:00",
+  "phone": "+49 911 33 78 28",
+  "website": "https://www.stoff-bauer.de/"
+ },
+ {
+  "id": "osm-n4133984104",
+  "kind": "tailor",
+  "name": "Änderungsschneiderei Spezialist",
+  "city": "Nürnberg",
+  "address": "Allersberger Straße 111, 90461 Nürnberg",
+  "lat": 49.438173,
+  "lon": 11.090849,
+  "hours": "Mo-Fr 08:00-18:00; Sa 08:00-13:00",
+  "phone": null,
+  "website": null
+ },
+ {
+  "id": "osm-n4232247743",
+  "kind": "tailor",
+  "name": "Änderungs-Schneiderei Engin",
+  "city": "Nürnberg",
+  "address": "Bucher Straße 24, 90419 Nürnberg",
+  "lat": 49.460081,
+  "lon": 11.072577,
+  "hours": "Mo-Fr 10:00-13:00,14:00-18:00",
+  "phone": "+49 911 334851",
+  "website": null
+ },
+ {
+  "id": "osm-n4456601739",
+  "kind": "tailor",
+  "name": "Änderungsschneiderei",
+  "city": "Fürth",
+  "address": "Hans-Böckler-Straße 66, 90765 Fürth",
+  "lat": 49.473585,
+  "lon": 11.018114,
+  "hours": null,
+  "phone": null,
+  "website": null
+ },
+ {
+  "id": "osm-n4535787201",
+  "kind": "tailor",
+  "name": "Nadel & Zwirn GmbH - Änderungsschneiderei",
+  "city": "Nürnberg",
+  "address": "Karl-Grillenberger-Straße 1a, 90402 Nürnberg",
+  "lat": 49.452305,
+  "lon": 11.071217,
+  "hours": "Mo-Fr 09:00-18:00",
+  "phone": "+49 911 1330257",
+  "website": "https://www.nadel-und-zwirn.de/"
+ },
+ {
+  "id": "osm-n4635437887",
+  "kind": "tailor",
+  "name": "Wäscherei, Reinigung & Änderungsschneiderei",
+  "city": "Nürnberg",
+  "address": "Fürther Straße, 90429 Nürnberg",
+  "lat": 49.44954,
+  "lon": 11.059223,
+  "hours": "Mo-Fr 08:00-12:30,14:30-18:00; Sa 09:30-14:00",
+  "phone": null,
+  "website": null
+ },
+ {
+  "id": "osm-n4863751787",
+  "kind": "tailor",
+  "name": "Änderungsschneiderei KoC",
+  "city": "Nürnberg",
+  "address": "Löbleinstraße 50, 90409 Nürnberg",
+  "lat": 49.464938,
+  "lon": 11.08771,
+  "hours": "Sa 10:00-13:00; Mo-Fr 10:00-13:00,14:00-18:30",
+  "phone": "+49 911 5171385",
+  "website": null
+ },
+ {
+  "id": "osm-n5035424752",
+  "kind": "tailor",
+  "name": "Änderungschneiderei",
+  "city": "Nürnberg",
+  "address": "Kornmarkt, 90402 Nürnberg",
+  "lat": 49.449256,
+  "lon": 11.074518,
+  "hours": "Tu-Fr 10:00-18:00; Sa 10:00-16:00",
+  "phone": "+49 911 2419717",
+  "website": null
+ },
+ {
+  "id": "osm-n5203121821",
+  "kind": "tailor",
+  "name": "Pia's Änderungsstübchen",
+  "city": "Erlangen",
+  "address": "Hartmannstraße 136, 91058 Erlangen",
+  "lat": 49.578282,
+  "lon": 11.020391,
+  "hours": "Tu,Th 10:00-13:00; We,Fr 15:00-18:00",
+  "phone": "+49 9131 400 39 17",
+  "website": null
+ },
+ {
+  "id": "osm-n5408137528",
+  "kind": "tailor",
+  "name": "Änderungsschneiderei Inna Bederova",
+  "city": "Nürnberg",
+  "address": "Burgschmietstraße 43a, 90419 Nürnberg",
+  "lat": 49.458121,
+  "lon": 11.066795,
+  "hours": "Mo-Fr 10:00-17:00",
+  "phone": null,
+  "website": null
+ },
+ {
+  "id": "osm-n5498502382",
+  "kind": "tailor",
+  "name": "Korsh",
+  "city": "Erlangen",
+  "address": "Kammererstraße 4, 91054 Erlangen",
+  "lat": 49.594981,
+  "lon": 11.005408,
+  "hours": "Mo-Fr 09:00-19:00; Sa 09:00-15:00; Su,PH off",
+  "phone": "+49 9131 6102727",
+  "website": null
+ },
+ {
+  "id": "osm-n5640287622",
+  "kind": "tailor",
+  "name": "Raab & Metz Pelze",
+  "city": "Nürnberg",
+  "address": "Fürther Straße 343, 90429 Nürnberg",
+  "lat": 49.462302,
+  "lon": 11.019683,
+  "hours": "Mo-Fr 09:00-17:00; Sa 10:00-13:00",
+  "phone": "+49 911 320836",
+  "website": "https://raab-und-metz-pelze.de/"
+ },
+ {
+  "id": "osm-n5728762456",
+  "kind": "tailor",
+  "name": "Änderungsschneiderei",
+  "city": "Nürnberg",
+  "address": "Von-der-Tann-Straße, 90439 Nürnberg",
+  "lat": 49.440128,
+  "lon": 11.035653,
+  "hours": "Mo-We,Fr 09:00-13:00; Sa 10:00-12:00",
+  "phone": null,
+  "website": null
+ },
+ {
+  "id": "osm-n6468340596",
+  "kind": "tailor",
+  "name": "Änderungsschneiderei Anastasia",
+  "city": "Erlangen",
+  "address": "Odenwaldallee 31, 91056 Erlangen",
+  "lat": 49.595663,
+  "lon": 10.962507,
+  "hours": "Tu-Fr 09:00-12:00,14:00-18:00; Sa 10:00-13:00; Mo,Su,PH off",
+  "phone": null,
+  "website": null
+ },
+ {
+  "id": "osm-n712908796",
+  "kind": "tailor",
+  "name": "Änderungsschneiderei Özdemir",
+  "city": "Erlangen",
+  "address": "Henkestraße 8, 91054 Erlangen",
+  "lat": 49.593763,
+  "lon": 11.006255,
+  "hours": "Mo-Fr 08:00-20:00, Sa 08:00-16:00",
+  "phone": "+49 9131 209242",
+  "website": null
+ },
+ {
+  "id": "osm-n9035552681",
+  "kind": "tailor",
+  "name": "Änderungsschneiderei Elegance",
+  "city": "Nürnberg",
+  "address": "Eibacher Hauptstraße 32, 90451 Nürnberg",
+  "lat": 49.406136,
+  "lon": 11.034871,
+  "hours": "Mo-Th 09:00-13:00,14:00-18:00; Fr,Sa 09:00-13:00",
+  "phone": null,
+  "website": null
+ },
+ {
+  "id": "web-nbg-repaircafe-roethenbach",
+  "kind": "repair",
+  "name": "Repaircafé im Kulturladen Röthenbach",
+  "city": "Nürnberg",
+  "address": "Röthenbacher Hauptstraße 74, 90449 Nürnberg",
+  "lat": 49.415634,
+  "lon": 11.031718,
+  "rules": [
+   {
+    "type": "dates",
+    "dates": [
+     "2026-12-12",
+     "2027-01-23",
+     "2027-02-20",
+     "2027-03-20"
+    ],
+    "start": "10:00",
+    "end": "15:00"
+   }
+  ],
+  "price": {
+   "en": "Free",
+   "de": "Kostenlos"
+  },
+  "priceEur": null,
+  "website": "https://www.nuernberg.de/internet/kuf_kultur/repaircafe.html"
+ },
+ {
+  "id": "web-nbg-repaircafe-geiza-langwasser",
+  "kind": "repair",
+  "name": "Repair Café Langwasser",
+  "city": "Nürnberg",
+  "address": "Glogauer Straße 56, 90473 Nürnberg",
+  "lat": 49.401286,
+  "lon": 11.136471,
+  "rules": [
+   {
+    "type": "monthly",
+    "nth": 3,
+    "day": 6,
+    "start": "11:00",
+    "end": "15:00",
+    "months": [
+     1,
+     4,
+     7,
+     10
+    ]
+   }
+  ],
+  "price": {
+   "en": "Free",
+   "de": "Kostenlos"
+  },
+  "priceEur": null,
+  "website": "https://www.nuernberg.de/internet/geiza/repaircafe.html"
+ },
+ {
+  "id": "web-nbg-naehwerkstatt-loni-uebler-haus",
+  "kind": "workshop",
+  "name": "Offene Nähwerkstatt im Kulturladen Loni-Übler-Haus",
+  "city": "Nürnberg",
+  "address": "Marthastraße 60, 90482 Nürnberg",
+  "lat": 49.455417,
+  "lon": 11.11252,
+  "rules": [
+   {
+    "type": "weekly",
+    "days": [
+     2
+    ],
+    "start": "18:30",
+    "end": "21:00"
+   }
+  ],
+  "price": {
+   "en": "€7",
+   "de": "7 €"
+  },
+  "priceEur": 7,
+  "website": "https://www.kuf-kultur.de/loni"
+ },
+ {
+  "id": "web-nbg-naehtreff-auf-aeg",
+  "kind": "workshop",
+  "name": "Offener Nähtreff für Alle",
+  "city": "Nürnberg",
+  "address": "Fürther Straße 244d, 90429 Nürnberg",
+  "lat": 49.460766,
+  "lon": 11.031693,
+  "rules": [
+   {
+    "type": "dates",
+    "dates": [
+     "2026-12-12",
+     "2027-01-16",
+     "2027-02-13"
+    ],
+    "start": "10:30",
+    "end": "13:30"
+   }
+  ],
+  "price": {
+   "en": "Free",
+   "de": "Kostenlos"
+  },
+  "priceEur": null,
+  "website": "https://www.kuf-kultur.de"
+ },
+ {
+  "id": "web-nbg-naehtreff-langwasser",
+  "kind": "workshop",
+  "name": "Näh-Treff Langwasser",
+  "city": "Nürnberg",
+  "address": "Glogauer Straße 50, 90473 Nürnberg",
+  "lat": 49.401945,
+  "lon": 11.136411,
+  "rules": [
+   {
+    "type": "weekly",
+    "days": [
+     1
+    ],
+    "start": "09:00",
+    "end": "11:30"
+   }
+  ],
+  "price": {
+   "en": "Free",
+   "de": "Kostenlos"
+  },
+  "priceEur": null,
+  "website": "https://www.kuf-kultur.de"
+ },
+ {
+  "id": "web-nbg-naehtreff-zeltnerschloss",
+  "kind": "workshop",
+  "name": "Nähtreff im Kulturladen Zeltnerschloss",
+  "city": "Nürnberg",
+  "address": "Gleißhammerstraße 6, 90480 Nürnberg",
+  "lat": 49.447481,
+  "lon": 11.109407,
+  "rules": [
+   {
+    "type": "weekly",
+    "days": [
+     3
+    ],
+    "start": "10:00",
+    "end": "12:00"
+   }
+  ],
+  "price": {
+   "en": "Free",
+   "de": "Kostenlos"
+  },
+  "priceEur": null,
+  "website": "https://www.kuf-kultur.de"
+ },
+ {
+  "id": "web-nbg-naehwerkstatt-sozialidee",
+  "kind": "workshop",
+  "name": "Nähwerkstatt für Anfänger*innen",
+  "city": "Nürnberg",
+  "address": "Peter-Henlein-Straße 10, 90443 Nürnberg",
+  "lat": 49.44098,
+  "lon": 11.072079,
+  "rules": [
+   {
+    "type": "weekly",
+    "days": [
+     3
+    ],
+    "start": "13:00",
+    "end": "15:00"
+   }
+  ],
+  "price": {
+   "en": "Free",
+   "de": "Kostenlos"
+  },
+  "priceEur": null,
+  "website": null
+ },
+ {
+  "id": "web-nbg-course-bz",
+  "kind": "class",
+  "name": "Bildungszentrum Nürnberg (Volkshochschule) – Nähkurse & Nähtreff",
+  "city": "Nürnberg",
+  "address": "Gewerbemuseumsplatz 2, 90403 Nürnberg",
+  "lat": 49.45157,
+  "lon": 11.083492,
+  "rules": [
+   {
+    "type": "dates",
+    "dates": [
+     "2026-12-12",
+     "2027-01-16",
+     "2027-03-13"
+    ],
+    "start": "10:00",
+    "end": "13:00"
+   }
+  ],
+  "price": {
+   "en": "€58",
+   "de": "58 €"
+  },
+  "priceEur": 58,
+  "website": "https://bz.nuernberg.de/programm/gesellschaft-und-kultur/kreative-kurse/naehen-stricken-haekeln"
+ },
+ {
+  "id": "web-nbg-course-naehschule",
+  "kind": "class",
+  "name": "Nähschule Nürnberg",
+  "city": "Nürnberg",
+  "address": "Frühlingstraße 17, 90431 Nürnberg",
+  "lat": 49.449772,
+  "lon": 11.038308,
+  "rules": [
+   {
+    "type": "weekly",
+    "days": [
+     1,
+     2,
+     3
+    ],
+    "start": "09:00",
+    "end": "10:00"
+   }
+  ],
+  "price": {
+   "en": "€36 / hour",
+   "de": "36 € / Std."
+  },
+  "priceEur": 36,
+  "website": "http://www.naehschule-nuernberg.de/"
+ },
+ {
+  "id": "web-fue-repaircafe-kofferfabrik",
+  "kind": "repair",
+  "name": "Repair Café Fürth in der Kofferfabrik",
+  "city": "Fürth",
+  "address": "Lange Straße 81, 90762 Fürth",
+  "lat": 49.46862,
+  "lon": 11.007746,
+  "rules": [
+   {
+    "type": "monthly",
+    "nth": 2,
+    "day": 6,
+    "start": "13:00",
+    "end": "17:00",
+    "months": [
+     1,
+     3,
+     5,
+     7,
+     9,
+     11
+    ]
+   }
+  ],
+  "price": {
+   "en": "Free",
+   "de": "Kostenlos"
+  },
+  "priceEur": null,
+  "website": "https://www.kofferfabrik.cc/repair-cafe.html"
+ },
+ {
+  "id": "web-fue-repaircafe-tataa",
+  "kind": "repair",
+  "name": "Repair Café Fürth im Tataa!",
+  "city": "Fürth",
+  "address": "Marktplatz 4, 90762 Fürth",
+  "lat": 49.479526,
+  "lon": 10.98676,
+  "rules": [
+   {
+    "type": "weekly",
+    "days": [
+     5
+    ],
+    "start": "16:00",
+    "end": "18:00"
+   }
+  ],
+  "price": {
+   "en": "Free",
+   "de": "Kostenlos"
+  },
+  "priceEur": null,
+  "website": "https://www.reparatur-initiativen.de/iska-nuernberg"
+ },
+ {
+  "id": "web-fue-fablab-textilelab",
+  "kind": "workshop",
+  "name": "FabLab Region Nürnberg – TextileLab",
+  "city": "Fürth",
+  "address": "Schwabacher Straße 512, 90763 Fürth",
+  "lat": 49.437709,
+  "lon": 10.992528,
+  "rules": [
+   {
+    "type": "monthly",
+    "nth": 2,
+    "day": 0,
+    "start": "14:00",
+    "end": "18:00",
+    "months": [
+     2,
+     4,
+     6,
+     10,
+     12
+    ]
+   }
+  ],
+  "price": {
+   "en": "Donation",
+   "de": "Spende"
+  },
+  "priceEur": null,
+  "website": "https://www.fablab-nuernberg.de/veranstaltungen/textilelab"
+ },
+ {
+  "id": "web-fue-naehtreff-muetterzentrum",
+  "kind": "class",
+  "name": "Kreativ Nähen – offener Nähtreff",
+  "city": "Fürth",
+  "address": "Rosenstraße 16-20, 90762 Fürth",
+  "lat": 49.476782,
+  "lon": 10.986612,
+  "rules": [
+   {
+    "type": "dates",
+    "dates": [
+     "2026-12-04",
+     "2026-12-11",
+     "2027-01-15",
+     "2027-01-22"
+    ],
+    "start": "09:00",
+    "end": "12:00"
+   }
+  ],
+  "price": {
+   "en": "€9",
+   "de": "9 €"
+  },
+  "priceEur": 9,
+  "website": "https://www.muetterzentrum-fuerth.de/fuer-erwachsene.html"
+ },
+ {
+  "id": "web-fue-course-vhs",
+  "kind": "class",
+  "name": "vhs Fürth – Nähkurse",
+  "city": "Fürth",
+  "address": "Hirschenstraße 27-29, 90762 Fürth",
+  "lat": 49.474759,
+  "lon": 10.987602,
+  "rules": [
+   {
+    "type": "weekly",
+    "days": [
+     2
+    ],
+    "start": "17:30",
+    "end": "19:45",
+    "until": "2027-01-19"
+   }
+  ],
+  "price": {
+   "en": "€12",
+   "de": "12 €"
+  },
+  "priceEur": 12,
+  "website": "https://www.vhs-fuerth.de/p/kunst-kultur-kreativitaet/kuenstlerisches-gestalten/textiles-gestalten-477-CAT-KAT197"
+ },
+ {
+  "id": "web-erl-zam-textilwerkstatt",
+  "kind": "workshop",
+  "name": "ZAM Textilwerkstatt",
+  "city": "Erlangen",
+  "address": "Westliche Stadtmauerstraße 62, 91054 Erlangen",
+  "lat": 49.600303,
+  "lon": 11.002257,
+  "rules": [
+   {
+    "type": "weekly",
+    "days": [
+     2
+    ],
+    "start": "18:00",
+    "end": "21:00"
+   },
+   {
+    "type": "weekly",
+    "days": [
+     4
+    ],
+    "start": "09:00",
+    "end": "12:00"
+   },
+   {
+    "type": "weekly",
+    "days": [
+     5
+    ],
+    "start": "18:00",
+    "end": "21:00"
+   }
+  ],
+  "price": {
+   "en": "First visit free",
+   "de": "Erster Besuch gratis"
+  },
+  "priceEur": null,
+  "website": "https://www.zam.haus/werkstatt/textil/"
+ },
+ {
+  "id": "web-erl-fau-fablab",
+  "kind": "workshop",
+  "name": "FAU FabLab",
+  "city": "Erlangen",
+  "address": "Erwin-Rommel-Straße 60, 91058 Erlangen",
+  "lat": 49.574217,
+  "lon": 11.030127,
+  "rules": [
+   {
+    "type": "weekly",
+    "days": [
+     1
+    ],
+    "start": "17:00",
+    "end": "19:30"
+   }
+  ],
+  "price": {
+   "en": "Free",
+   "de": "Kostenlos"
+  },
+  "priceEur": null,
+  "website": "https://fablab.fau.de/tool/textilbearbeitung/"
+ },
+ {
+  "id": "web-erl-repaircafe-raumteiler",
+  "kind": "repair",
+  "name": "Repaircafé RaumTeiler",
+  "city": "Erlangen",
+  "address": "Rodensteinweg 2, 91056 Erlangen",
+  "lat": 49.593194,
+  "lon": 10.94571,
+  "rules": [
+   {
+    "type": "monthly",
+    "nth": 1,
+    "day": 4,
+    "start": "13:00",
+    "end": "17:00"
+   }
+  ],
+  "price": {
+   "en": "Free",
+   "de": "Kostenlos"
+  },
+  "priceEur": null,
+  "website": "https://verbindungderwelten.de/repaircafe-raumteiler/"
+ },
+ {
+  "id": "web-erl-naehtreff-villa",
+  "kind": "workshop",
+  "name": "Nähtreff in der Villa",
+  "city": "Erlangen",
+  "address": "Äußere Brucker Straße 49, 91052 Erlangen",
+  "lat": 49.591128,
+  "lon": 10.998584,
+  "rules": [
+   {
+    "type": "biweekly",
+    "day": 3,
+    "anchor": "2026-12-02",
+    "start": "09:00",
+    "end": "11:30"
+   }
+  ],
+  "price": {
+   "en": "Free",
+   "de": "Kostenlos"
+  },
+  "priceEur": null,
+  "website": "https://stadtteilarbeit-erlangen.de/die-villa/angebote/"
+ },
+ {
+  "id": "web-erl-course-vhs",
+  "kind": "class",
+  "name": "vhs Erlangen – Nähkurse",
+  "city": "Erlangen",
+  "address": "Friedrichstraße 19-21, 91054 Erlangen",
+  "lat": 49.595587,
+  "lon": 11.007191,
+  "rules": [
+   {
+    "type": "dates",
+    "dates": [
+     "2026-12-05",
+     "2027-01-16",
+     "2027-02-06"
+    ],
+    "start": "10:00",
+    "end": "13:00"
+   }
+  ],
+  "price": {
+   "en": "€38",
+   "de": "38 €"
+  },
+  "priceEur": 38,
+  "website": "https://www.vhs-erlangen.de/p/kultur/textiles-gestalten-480-CAT-KAT29"
+ },
+ {
+  "id": "web-erl-course-naehsalon",
+  "kind": "class",
+  "name": "Nähsalon Erlangen",
+  "city": "Erlangen",
+  "address": "Hauptstraße 84, 91054 Erlangen",
+  "lat": 49.601054,
+  "lon": 11.003032,
+  "rules": [
+   {
+    "type": "monthly",
+    "nth": 2,
+    "day": 6,
+    "start": "10:00",
+    "end": "16:00"
+   }
+  ],
+  "price": {
+   "en": "€160",
+   "de": "160 €"
+  },
+  "priceEur": 160,
+  "website": "https://www.naehsalon-erlangen.de/"
+ }
+]

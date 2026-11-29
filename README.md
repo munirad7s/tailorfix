@@ -4,7 +4,30 @@ Prototype for the Innovation Challenge of the FAU course **Implementing Innovati
 Platform: **Zalando**. Secondary interaction: when a customer wants to return a garment because it does not fit,
 Zalando offers a subsidised voucher for a **certified local alteration tailor** instead of the return.
 
-> Student prototype. Not affiliated with Zalando SE. Brands, orders and tailors in the demo data are fictional.
+> Student prototype. Not affiliated with Zalando SE. Orders and the customer are fictional. Tailors, repair cafés and sewing spaces are real places from OpenStreetMap and their own websites, but none of them is a Zalando partner: free slots, ready dates and prices in the app are simulated.
+
+## Prototype v1 (30.11.2026)
+
+Live: https://tailorfix.adas.team (Cloudflare Workers static assets, custom domain, `noindex`).
+
+A clickable copy of the zalando.de customer account (laptop and phone layout, English with a German switch) with the new **"Make it fit" / "Passend machen"** option next to every return:
+
+1. **Orders / order detail:** each alterable item gets a black "Make it fit" button; Zalando's return stays as a link next to it.
+2. **Normal return:** Zalando's real return-reason list. Choosing "Item too big" opens a pop-up that offers the fix instead.
+3. **Make it fit:** pick what should change (price estimate per alteration) → **Have it tailored** (map of 30 real tailors in Nürnberg, Fürth, Erlangen, live location, walking route, fastest first) or **Do it yourself** (repair cafés and open workshops, sewing classes, embedded video guides with a step checklist).
+4. **Booking:** fitting slot or session, price split (Zalando covers up to €20), QR voucher, calendar file.
+5. **Your impact** in the account: CO₂e avoided (animated equivalents), time saved, clothes kept.
+
+URL switches for user tests: `?reset` (fresh demo state), `?nudge=soft` (neutral buttons for an A/B comparison, `?nudge=strong` back), `?lang=de` / `?lang=en`.
+
+Numbers and assumptions (also in `frontend/src/data/`):
+- CO₂e per fix **1.2 kg**: avoided return parcel (524 g transport + 32 g handling) plus the avoided re-delivery of another size (866 g + 32 g), minus about 250 g for the alteration. Source: Fraunhofer ISI / Öko-Institut study for bevh (2023). Equivalents: 8 g per phone charge (EPA), 231 g per km by petrol car (UBA), 95 g per cup of coffee (ADEME), about 100 g per minute of hot shower.
+- **40 minutes** saved per fix (packing, parcel-shop trip, re-ordering): working assumption.
+- **€20** covered by Zalando: business-case working assumption (cost of a return about €11, plus the kept sale).
+- Alteration prices from our tailor interviews (shortening trousers from €10–15, jackets about €35), varied per tailor.
+- Map data © OpenStreetMap contributors (ODbL), tiles by OpenFreeMap, walking routes by FOSSGIS OSRM. Font: Zalando Sans (SIL Open Font License). Product and scene photos are AI-generated. Video guides are embedded YouTube videos by their creators.
+
+Build: `cd frontend && pnpm install && pnpm build`; deploy: `npx wrangler deploy` (config in `frontend/wrangler.toml`).
 
 ## Why
 
@@ -32,7 +55,7 @@ Architecture overview: [docs/03-architecture.md](docs/03-architecture.md).
 ```bash
 cd frontend
 pnpm install
-pnpm dev            # http://localhost:5173, falls back to the in-browser mock when no backend answers
+pnpm dev            # http://localhost:5173, prototype v1 runs fully in the browser
 ```
 
 ### Backend with in-memory database (no Docker needed)
