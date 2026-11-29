@@ -1,6 +1,7 @@
 import { useI18n } from '../i18n'
 import type { StringKey } from '../i18n/strings'
 import { Icon } from './Icon'
+import { resetDemo } from '../lib/resetDemo'
 
 const COLUMNS: Array<{ title: StringKey; links: StringKey[] }> = [
   { title: 'footer.help', links: ['footer.helpTopics', 'footer.invoice', 'footer.returnOrder', 'footer.track', 'footer.sizes'] },
@@ -51,6 +52,10 @@ export function Footer() {
           <span>{t('footer.imprint')}</span>
           <span>{t('footer.privacy')}</span>
           <span>{t('footer.terms')}</span>
+          <button className="footer__reset" onClick={resetDemo}>
+            <Icon name="return" size={16} />
+            {t('demo.reset')}
+          </button>
         </div>
       </div>
     </footer>

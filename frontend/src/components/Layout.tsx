@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { useI18n } from '../i18n'
 import type { StringKey } from '../i18n/strings'
 import { Icon } from './Icon'
+import { resetDemo } from '../lib/resetDemo'
 
 type NavEntry = { to?: string; key: StringKey }
 const GROUPS: Array<{ title: StringKey; entries: NavEntry[] }> = [
@@ -78,6 +79,10 @@ export function AccountLayout({ children, active }: { children: ReactNode; activ
               </ul>
             </div>
           ))}
+          <button className="account__reset" onClick={resetDemo}>
+            <Icon name="return" size={16} />
+            {t('demo.reset')}
+          </button>
         </aside>
         <main className="account__main">{children}</main>
       </div>

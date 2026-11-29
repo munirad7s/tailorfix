@@ -373,3 +373,23 @@
   min-width: 160px;
   margin-left: auto;
 }
+
+.footer__reset,
+.account__reset {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  padding: 6px 12px;
+  border-radius: var(--z-radius-pill);
+  box-shadow: var(--z-ring-1);
+  font: 650 12px/16px var(--z-font);
+  color: var(--z-black);
+}
+.account__reset {
+  margin: var(--z-space-xs) 0 0 12px;
+}
+.footer__reset:hover,
+.account__reset:hover {
+  background: var(--z-hover);
+}

@@ -313,6 +313,7 @@ export const en = {
   'ret.done.print': 'Print label',
   'ret.done.pickup': 'We’ll collect your parcel from your address.',
   'returns.cancel': 'Cancel return',
+  'demo.reset': 'Reset demo data',
 } as const
 
 export type StringKey = keyof typeof en
@@ -632,4 +633,5 @@ export const de: Record<StringKey, string> = {
   'ret.done.print': 'Label drucken',
   'ret.done.pickup': 'Wir holen dein Paket an deiner Adresse ab.',
   'returns.cancel': 'Rücksendung stornieren',
+  'demo.reset': 'Demo-Daten zurücksetzen',
 }
