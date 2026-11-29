@@ -20,9 +20,10 @@ type Props = {
   onSelect: (id: string) => void
   onLocate?: () => void
   locateLabel?: string
+  fitOrigin?: boolean
 }
 
-export function MapView({ points, origin, selectedId, route, onSelect, onLocate, locateLabel }: Props) {
+export function MapView({ points, origin, selectedId, route, onSelect, onLocate, locateLabel, fitOrigin }: Props) {
   const container = useRef<HTMLDivElement>(null)
   const mapRef = useRef<MLMap | null>(null)
   const markers = useRef(new Map<string, Marker>())
@@ -157,7 +158,12 @@ export function MapView({ points, origin, selectedId, route, onSelect, onLocate,
     const map = mapRef.current
     const point = points.find((p) => p.id === selectedId)
     if (map && point && !route) {
-      map.easeTo({ center: [point.lon, point.lat], zoom: Math.max(map.getZoom(), 14), duration: 700 })
+      if (fitOrigin) {
+        const bounds = new maplibregl.LngLatBounds([origin.lon, origin.lat], [origin.lon, origin.lat]).extend([point.lon, point.lat])
+        map.fitBounds(bounds, { padding: { top: 110, bottom: 120, left: 72, right: 72 }, maxZoom: 15, duration: 900 })
+      } else {
+        map.easeTo({ center: [point.lon, point.lat], zoom: Math.max(map.getZoom(), 14), duration: 700 })
+      }
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedId])

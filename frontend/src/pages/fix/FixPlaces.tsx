@@ -150,6 +150,7 @@ export function FixPlaces({ mode }: { mode: Mode }) {
             onSelect={(id) => select(id, true)}
             onLocate={() => void locate()}
             locateLabel={locating ? '…' : t('places.locate')}
+            fitOrigin={selected?.travel.mode === 'tram'}
           />
           {selected && (
             <div className="map-card">

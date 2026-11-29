@@ -1,6 +1,8 @@
 name = "tailorfix"
 compatibility_date = "2026-11-29"
 
+routes = [{ pattern = "tailorfix.adas.team", custom_domain = true }]
+
 [assets]
 directory = "./dist"
 not_found_handling = "single-page-application"

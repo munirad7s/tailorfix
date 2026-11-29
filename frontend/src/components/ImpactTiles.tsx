@@ -118,7 +118,7 @@ export function ImpactTiles({ fixes, from }: { fixes: number; from?: number }) {
           </svg>
         </div>
         <p className="impact-tile__value">
-          {hours ? number(minutes / 60, lang, 1) : number(minutes, lang)}
+          {hours ? number(minutes / 60, lang, Math.abs(minutes / 60 - Math.round(minutes / 60)) < 0.05 ? 0 : 1) : number(minutes, lang)}
           <span>{hours ? t('impact.hours') : t('impact.minutes')}</span>
         </p>
       </div>

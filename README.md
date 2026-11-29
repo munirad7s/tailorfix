@@ -8,7 +8,7 @@ Zalando offers a subsidised voucher for a **certified local alteration tailor** 
 
 ## Prototype v1 (30.11.2026)
 
-Live: https://tailorfix.m-muniradas.workers.dev (Cloudflare Workers static assets, `noindex`).
+Live: https://tailorfix.adas.team (Cloudflare Workers static assets, custom domain, `noindex`).
 
 A clickable copy of the zalando.de customer account (laptop and phone layout, English with a German switch) with the new **"Make it fit" / "Passend machen"** option next to every return:
 

@@ -17,7 +17,10 @@ const I18nContext = createContext<I18n | null>(null)
 
 function initialLang(): Lang {
   const param = new URLSearchParams(window.location.search).get('lang')
-  if (param === 'de' || param === 'en') return param
+  if (param === 'de' || param === 'en') {
+    localStorage.setItem(LANG_KEY, param)
+    return param
+  }
   const stored = localStorage.getItem(LANG_KEY)
   return stored === 'de' ? 'de' : 'en'
 }
