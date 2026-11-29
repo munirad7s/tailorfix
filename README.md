@@ -39,55 +39,24 @@ The feature creates a new three-sided transaction between **shoppers**, **brand 
 
 ## What is in this repository
 
-| Part | Stack | Why this stack |
-|---|---|---|
-| `api/openapi.yaml` | OpenAPI 3.0, API-first | Zalando RESTful API Guidelines: spec first, snake_case, problem JSON, `X-Flow-ID` ([docs/05-api-design.md](docs/05-api-design.md)) |
-| `backend/` | Kotlin, Spring Boot 3.5, JDK 21, Flyway, PostgreSQL | Java/Kotlin and PostgreSQL are ADOPT on the Zalando Tech Radar ([docs/04-zalando-tech-stack.md](docs/04-zalando-tech-stack.md)) |
-| `frontend/` | React 19, TypeScript, Vite | TypeScript/React is Zalando's web stack; the mobile apps moved to React Native in 2025 |
-| `docker-compose.yml` | Postgres + backend + frontend (nginx) | Docker and Kubernetes are ADOPT at Zalando; compose is the local stand-in |
-| `docs/` | Course context, business case, architecture, API design, prototype and interview plan, ADRs | The written part of the challenge |
+| Part | What |
+|---|---|
+| `frontend/` | Prototype v1: React 19, TypeScript, Vite, MapLibre GL. Runs fully in the browser, no backend. Deployed as Cloudflare Workers static assets (`frontend/wrangler.toml`). |
+| `docs/` | Course context, problem and idea, business case, prototype and test plan, interview guides |
 
-Architecture overview: [docs/03-architecture.md](docs/03-architecture.md).
+The October demo had a Kotlin/Spring Boot backend with an OpenAPI spec and Docker setup. Prototype v1 does not need it, so it was removed on 29.11.2026; it stays available in the git history.
 
 ## Run it
 
-### Fastest: click-dummy without any backend
 ```bash
 cd frontend
 pnpm install
-pnpm dev            # http://localhost:5173, prototype v1 runs fully in the browser
+pnpm dev            # http://localhost:5173
+pnpm build          # type check + production build
+npx wrangler deploy # publish to tailorfix.adas.team (Cloudflare login needed)
 ```
 
-### Backend with in-memory database (no Docker needed)
-```bash
-cd backend
-./gradlew bootRun --args='--spring.profiles.active=dev'   # JDK 21 required
-# API docs: http://localhost:8080/docs   spec: http://localhost:8080/openapi.yaml   H2 console: /h2-console
-```
-Then start the frontend as above; it detects the backend automatically.
-
-### Everything with PostgreSQL
-```bash
-docker compose up --build
-# frontend http://localhost:8081, backend http://localhost:8080
-```
-
-### Tests
-```bash
-cd backend && ./gradlew test     # unit tests for the eligibility policy and distance math, HTTP flow test on H2
-cd frontend && pnpm build        # type check + production build
-```
-
-## The flow in 30 seconds
-
-1. **Meine Bestellungen** → "Zurückgeben" on the suit trousers.
-2. Reason **Zu lang** → `POST /return-intents` evaluates category, price and reason.
-3. **Behalten und vor Ort anpassen lassen. Kostenlos.** Nearby certified tailors sorted by distance, voucher value, CO₂ badge.
-4. **Gutschein holen** → `POST /vouchers` → QR code screen.
-5. **Schneiderei-Portal** (`/tailor`): the tailor enters the code → `POST /vouchers/{code}/redemptions` → payout triggered.
-6. Sneakers or "Gefällt mir nicht" fall back to the standard return.
-
-Every business rule lives in one place: [`EligibilityPolicy.kt`](backend/src/main/kotlin/de/tailorfix/domain/EligibilityPolicy.kt), with the numbers in [`application.yml`](backend/src/main/resources/application.yml) under `tailorfix.economics`. They are working assumptions until the interviews (sessions 3 to 5) replace them.
+Business numbers (prices, the €20 Zalando share, CO₂e and time per fix) live in `frontend/src/data/`.
 
 ## Course timeline this repo serves
 
@@ -107,7 +76,7 @@ Full plan: [docs/00-course-context.md](docs/00-course-context.md). Work is track
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). Short version: branch from `main`, open a pull request, keep `./gradlew test` and `pnpm build` green, document every number you add with a source.
+See [CONTRIBUTING.md](CONTRIBUTING.md). Short version: branch from `main`, open a pull request, keep `pnpm build` green, document every number you add with a source.
 
 GitHub Actions is configured ([.github/workflows/ci.yml](.github/workflows/ci.yml)) but may be paused on this account; run the checks locally before merging.
 

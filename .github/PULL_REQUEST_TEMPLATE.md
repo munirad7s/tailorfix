@@ -4,7 +4,5 @@
 
 ## Checks
 
-- [ ] `cd backend && ./gradlew test` passes
 - [ ] `cd frontend && pnpm build` passes
 - [ ] Numbers added to docs carry a source or are marked as assumptions
-- [ ] API change? `api/openapi.yaml` updated first, DTOs and frontend types follow

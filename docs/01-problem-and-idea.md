@@ -30,7 +30,7 @@ Zalando's core interaction is "customer buys fashion from Zalando or a partner b
 
 ### Scope guard rails (why "premium only")
 
-The team discussion settled on garments where alteration is normal and the item value carries the voucher: suits, blazers, trousers, dresses, shirts, coats, skirts. Not shoes, accessories, sportswear or low-priced basics. The prototype encodes this as an eligibility policy (`EligibilityPolicy.kt`): fit reason + alterable category + item price above a floor + voucher below the expected saving.
+The team discussion settled on garments where alteration is normal and the item value carries the voucher: suits, blazers, trousers, dresses, shirts, coats, skirts. Not shoes, accessories, sportswear or low-priced basics. The October demo encoded this as an eligibility policy (removed with the backend on 29.11.2026; prototype v1 offers the fix for all alterable categories and the fit reason "Item too big"): fit reason + alterable category + item price above a floor + voucher below the expected saving.
 
 ## Prior art, honestly
 

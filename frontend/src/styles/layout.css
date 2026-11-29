@@ -30,6 +30,23 @@
 .logo {
   display: inline-block;
 }
+.logo-lockup {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 5px;
+}
+.logo-tag {
+  transform: translateY(0.55em);
+  padding: 0.2em 0.6em 0.25em;
+  border-radius: var(--z-radius-pill);
+  background: var(--z-black);
+  color: var(--z-white);
+  font-family: var(--z-font);
+  font-weight: var(--z-w-bold);
+  line-height: 1;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
 .logo svg {
   display: block;
 }
