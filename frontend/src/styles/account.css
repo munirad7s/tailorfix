@@ -23,6 +23,12 @@
   justify-content: space-between;
   gap: var(--z-space-s);
 }
+.orders-top__return {
+  justify-self: center;
+  min-height: 36px;
+  padding: 6px 16px;
+  font-size: 14px;
+}
 .h1--orders {
   font: var(--h1);
 }
@@ -324,11 +330,28 @@
 }
 .booking-line {
   display: grid;
+  min-width: 0;
 }
 @media (max-width: 47.99rem) {
   .booking-link {
     margin-left: 0;
   }
+}
+.booking-link--tile {
+  align-self: stretch;
+  gap: 4px;
+  margin: 6px 0 0;
+  padding: 8px 8px 8px 10px;
+  border-radius: var(--z-radius-m);
+}
+.booking-line__place {
+  font-weight: 650;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.booking-link--tile svg {
+  flex: none;
 }
 
 .detail-total {
