@@ -25,6 +25,8 @@ export type Place = {
   rules?: Rule[]
   price?: { en: string; de: string }
   priceEur?: number | null
+  access?: 'walkIn' | 'register'
+  closed?: Array<[string, string]>
 }
 
 export const places = raw as Place[]
@@ -106,6 +108,14 @@ export function tailorOffer(place: Place, now: Date): TailorOffer {
 
 export type Session = { start: Date; end: Date; seatsLeft: number | null }
 
+export function isWalkIn(place: Place): boolean {
+  return place.access === 'walkIn'
+}
+
+function isClosed(place: Place, day: Date): boolean {
+  return (place.closed ?? []).some(([from, to]) => day >= parseDay(from) && day <= parseDay(to))
+}
+
 function atTime(day: Date, time: string): Date {
   const [h, m] = time.split(':').map(Number)
   const d = new Date(day)
@@ -155,12 +165,11 @@ export function sessions(place: Place, now: Date, horizonDays = 75): Session[] {
     }
   }
   return out
-    .filter((s) => s.start > now && s.start <= horizon)
+    .filter((s) => s.start > now && s.start <= horizon && !isClosed(place, startOfDay(s.start)))
     .sort((a, b) => a.start.getTime() - b.start.getTime())
     .slice(0, 8)
     .map((s) => ({
       ...s,
-      seatsLeft:
-        place.kind === 'repair' ? null : Math.max(2, Math.round(seededBetween(`${place.id}:${s.start.toISOString()}`, 0, 7))),
+      seatsLeft: place.kind === 'class' ? Math.max(2, Math.round(seededBetween(`${place.id}:${s.start.toISOString()}`, 0, 7))) : null,
     }))
 }

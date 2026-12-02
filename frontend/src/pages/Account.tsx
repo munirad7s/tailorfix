@@ -108,7 +108,7 @@ export function OrdersPage() {
                 <Icon name="scissors" size={20} />
                 {t('item.makeItFit')}
               </Link>
-              <Link to="/returns" className="btn btn--secondary btn--block">
+              <Link to="/returns" className="btn btn--secondary btn--sm orders-top__return">
                 {t('orders.returnItem')}
               </Link>
             </>

@@ -27,7 +27,8 @@ Pro-forma growth in Q2 2026 was only +4.4 % GMV (reported +20.7 % includes ABOUT
 |---|---|
 | EHI, DACH retailers, Dec 2023 | 5 to 10 EUR per returned item on average; inspection and quality control the largest driver |
 | EHI, 124 DACH retailers, Nov 2025 | 53 % of retailers: handling cost up to 10 EUR; 14 %: up to 20 EUR; 27 % cannot quantify |
-| Uni Bamberg returns research, 2019 | 19.51 EUR per return shipment, about half of it transport |
+| Uni Bamberg returns research, 2019 | about 11 EUR per returned item; about 20 EUR per return shipment at full cost (press: 19.51 EUR), about half of it transport |
+| Uni Bamberg, European Return-o-Meter, 411 retailers, 2022 | 2.85 EUR transport and handling per returned item, without loss of value; older 10–15 EUR estimates "überschätzt" |
 | Zalando | does not disclose return costs |
 
 **Working assumption:** 11 EUR direct cost per returned item (`tailorfix.economics.return-cost-cents = 1100`), sensitivity 5 to 20 EUR. On top comes the lost contribution of the sale; we use a retained gross margin of 40 % of the item price as a placeholder for Zalando-plus-brand economics (Zalando's own gross margin is in that region; the split between platform and brand is part of the brand interviews).
@@ -92,6 +93,7 @@ Programme cost: tailor onboarding and certification (one visit per shop), settle
 - Deloitte Consumer Industry Briefing (03.05.2026): https://www.deloitte.com/de/de/our-thinking/industry-thinking/blogs/2026/consumer-industry-briefing-weniger-fashion-retouren-dank-ki.html
 - EHI return costs (05.12.2023): https://www.boerse-online.de/dpa-afx/studie-retouren-kosten-onlinehaendler-im-schnitt-fuenf-bis-zehn-euro-334018.html
 - EHI study 2025 (27.11.2025): https://www.verkehrsrundschau.de/nachrichten/transport-logistik/e-commerce-kaempft-mit-hohen-retouren-und-steigenden-kosten-3741060
-- Uni Bamberg 19.51 EUR per return (2019): https://fashionunited.de/nachrichten/business/studie-retouren-kosten-im-schnitt-fast-20-euro/2019042931707
+- Uni Bamberg 2019, about 11 EUR per item: https://www.uni-bamberg.de/news/artikel/retourenmanagement-2019/ ; about 20 EUR per shipment: https://www.uni-bamberg.de/fileadmin/uni/fakultaeten/sowi_lehrstuehle/bwl_logistik/Dateien/Sonstige/BIP_Nov_2019_Brain.pdf ; press figure 19.51 EUR: https://fashionunited.de/nachrichten/business/studie-retouren-kosten-im-schnitt-fast-20-euro/2019042931707
+- Uni Bamberg 2022, 2.85 EUR per item: https://www.uni-bamberg.de/presse/pressemitteilungen/artikel/erste-europaeische-haendlerbefragung-retourenmanagement/
 - Care & Repair status (14.09.2023): https://www.neuhandeln.de/beitraege/db/nh_148494.html
 - Connected Retail discontinued (23.04.2026): https://fashionunited.de/nachrichten/business/zalando-konsolidiert-partnerschaftsmodelle-connected-retail-wird-eingestellt/2026042366425

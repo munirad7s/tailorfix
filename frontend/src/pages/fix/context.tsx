@@ -11,6 +11,12 @@ export function fixGuard(store: ReturnType<typeof useStore>, item: Item, now: Da
   return null
 }
 
+export function diyGuard(store: ReturnType<typeof useStore>, item: Item, now: Date): string | null {
+  const state = store.itemState(item.id)
+  if (state.status === 'fixing' && store.bookingById(state.bookingId)?.method !== 'tailor') return null
+  return fixGuard(store, item, now)
+}
+
 type FixState = {
   alterations: Record<string, string[]>
   setAlterations: (itemId: string, ids: string[]) => void

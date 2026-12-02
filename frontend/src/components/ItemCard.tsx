@@ -53,15 +53,22 @@ export function StatusChip({ item }: { item: Item }) {
   return null
 }
 
-function BookingLine({ bookingId }: { bookingId: string }) {
+function BookingLine({ bookingId, compact }: { bookingId: string; compact: boolean }) {
   const { t, lang } = useI18n()
   const booking = useStore().bookingById(bookingId)
   if (!booking) return null
   const place = booking.placeId ? placeById(booking.placeId) : undefined
   const start = booking.start ? new Date(booking.start) : null
+  const when = start ? `${relativeDay(start, new Date(), lang)}, ${time(start, lang)}` : ''
   return (
     <span className="booking-line">
-      {place && start && (
+      {place && start && compact && (
+        <>
+          <span className="booking-line__place">{place.name}</span>
+          <span>{when}</span>
+        </>
+      )}
+      {place && start && !compact && (
         <span>{t('item.appointment', { place: place.name, date: relativeDay(start, new Date(), lang), time: time(start, lang) })}</span>
       )}
       {booking.readyBy && <span className="muted">{t('item.readyBy', { date: shortDate(new Date(booking.readyBy), lang) })}</span>}
@@ -78,9 +85,9 @@ export function FitActions({ item, returnOpen, compact = false }: { item: Item; 
 
   if (state.status === 'fixing') {
     return (
-      <Link to={`/fix/${item.id}/done/${state.bookingId}`} className="booking-link">
-        <BookingLine bookingId={state.bookingId} />
-        <Icon name="chevronRight" size={20} />
+      <Link to={`/fix/${item.id}/done/${state.bookingId}`} className={`booking-link${compact ? ' booking-link--tile' : ''}`}>
+        <BookingLine bookingId={state.bookingId} compact={compact} />
+        <Icon name="chevronRight" size={compact ? 16 : 20} />
       </Link>
     )
   }

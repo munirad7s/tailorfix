@@ -51,20 +51,11 @@ function EquivalentIcon({ id }: { id: string }) {
           <path className="road" d="M4 39h40" {...common} strokeDasharray="4 4" />
         </svg>
       )
-    case 'coffee':
+    default:
       return (
         <svg viewBox="0 0 48 48" className="eq-icon eq-icon--coffee" aria-hidden="true">
           <path pathLength={1} className="draw" d="M11 20h22v9a9 9 0 0 1-9 9h-4a9 9 0 0 1-9-9v-9Zm22 3h3a4 4 0 0 1 0 8h-3.5" {...common} />
           <path className="steam" d="M18 15c-2-2 2-4 0-6M24 15c-2-2 2-4 0-6" {...common} />
-        </svg>
-      )
-    default:
-      return (
-        <svg viewBox="0 0 48 48" className="eq-icon eq-icon--shower" aria-hidden="true">
-          <path pathLength={1} className="draw" d="M14 40V12a5 5 0 0 1 10 0v2m-6 2h12a6 6 0 0 0-12 0Z" {...common} />
-          <path className="drop d1" d="M19 23v3" {...common} />
-          <path className="drop d2" d="M24 23v3" {...common} />
-          <path className="drop d3" d="M29 23v3" {...common} />
         </svg>
       )
   }
