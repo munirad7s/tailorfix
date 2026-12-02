@@ -18,27 +18,27 @@ export const alterationsByCategory: Record<Category, Alteration[]> = {
   jeans: [
     A('shorten', 'Shorten', 'Kürzen', 15, 'jeans_shorten'),
     A('waist', 'Take in waist', 'Bund enger', 18, 'waist_take_in'),
-    A('taper', 'Narrow the legs', 'Beine schmaler', 25, 'legs_taper'),
+    A('taper', 'Narrow the legs', 'Beine schmaler', 20, 'legs_taper'),
   ],
   trousers: [
     A('shorten', 'Shorten', 'Kürzen', 14, 'trousers_shorten'),
     A('waist', 'Take in waist', 'Bund enger', 18, 'waist_take_in'),
-    A('taper', 'Narrow the legs', 'Beine schmaler', 22, 'legs_taper'),
+    A('taper', 'Narrow the legs', 'Beine schmaler', 18, 'legs_taper'),
   ],
   dress: [
     A('shorten', 'Shorten', 'Kürzen', 22, 'dress_shorten'),
     A('waist', 'Take in at the waist', 'Taille enger', 20, 'dress_waist'),
-    A('straps', 'Shorten straps', 'Träger kürzen', 10, 'straps_shorten'),
+    A('straps', 'Shorten straps', 'Träger kürzen', 15, 'straps_shorten'),
   ],
   blazer: [
     A('sleeves', 'Shorten sleeves', 'Ärmel kürzen', 35, 'sleeves_shorten'),
     A('sides', 'Take in at the sides', 'Seiten enger', 29, 'sides_take_in'),
-    A('button', 'Move a button', 'Knopf versetzen', 6, 'button_move'),
+    A('button', 'Move a button', 'Knopf versetzen', 4, 'button_move'),
   ],
   coat: [
-    A('sleeves', 'Shorten sleeves', 'Ärmel kürzen', 38, 'sleeves_shorten'),
+    A('sleeves', 'Shorten sleeves', 'Ärmel kürzen', 30, 'sleeves_shorten'),
     A('sides', 'Take in at the sides', 'Seiten enger', 34, 'sides_take_in'),
-    A('button', 'Move a button', 'Knopf versetzen', 6, 'button_move'),
+    A('button', 'Move a button', 'Knopf versetzen', 4, 'button_move'),
   ],
   shoes: [],
 }
