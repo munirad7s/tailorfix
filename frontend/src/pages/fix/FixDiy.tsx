@@ -32,7 +32,8 @@ export function FixDiy() {
     <div className="flow">
       <FlowBar title={t('diy.title')} progress={0.5} />
       <div className="flow__body flow__body--wide">
-        <h1 className="h2 flow__title">{t('diy.title')}</h1>
+        <h1 className="h2">{t('diy.title')}</h1>
+        <p className="flow__intro">{t('diy.intro')}</p>
         <div className="diy-grid">
           {TILES.map((tile) => {
             const session = tile.kind ? nextSession(tile.kind, now) : null

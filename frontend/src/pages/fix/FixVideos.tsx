@@ -8,7 +8,7 @@ import { useStore } from '../../store'
 import { FlowBar } from '../../components/Layout'
 import { ImpactTiles } from '../../components/ImpactTiles'
 import { Icon } from '../../components/Icon'
-import { fixGuard, useFix } from './context'
+import { diyGuard, useFix } from './context'
 
 function videoFor(guide: Guide, lang: 'en' | 'de') {
   return guide.videos[lang] ?? guide.videos.en ?? guide.videos.de!
@@ -42,9 +42,11 @@ export function FixVideos() {
   const store = useStore()
   const item = itemById(itemId)
   if (!item) return <Navigate to="/myaccount/orders" replace />
-  const guard = fixGuard(store, item, new Date())
+  const guard = diyGuard(store, item, new Date())
   if (guard) return <Navigate to={guard} replace />
-  const chosen = alterations[item.id] ?? []
+  const state = store.itemState(item.id)
+  const booked = state.status === 'fixing' ? store.bookingById(state.bookingId)?.alterations : undefined
+  const chosen = booked?.length ? booked : (alterations[item.id] ?? [])
   const options = alterationsByCategory[item.category]
   const primaryIds = new Set(options.filter((o) => chosen.length === 0 || chosen.includes(o.id)).map((o) => o.guide))
   const mine = guides.filter((g) => primaryIds.has(g.id))
@@ -85,7 +87,7 @@ export function FixVideo() {
   const [finished, setFinished] = useState(false)
   const [fixesBefore] = useState(store.fixes)
   if (!item || !guide) return <Navigate to="/myaccount/orders" replace />
-  const guard = finished ? null : fixGuard(store, item, new Date())
+  const guard = finished ? null : diyGuard(store, item, new Date())
   if (guard) return <Navigate to={guard} replace />
   const video = guide.videos[videoLang] ?? videoFor(guide, lang)
   const steps = guide.steps[lang]

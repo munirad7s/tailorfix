@@ -4,6 +4,7 @@ import { useI18n } from '../../i18n'
 import { itemById } from '../../data/catalog'
 import { alterationsByCategory, split } from '../../data/alterations'
 import {
+  isWalkIn,
   placeById,
   readyDate,
   sessions,
@@ -18,6 +19,8 @@ import { ItemThumb } from '../../components/ItemCard'
 import { Icon } from '../../components/Icon'
 import { fixGuard, useFix } from './context'
 import { TravelLabel } from '../../components/Travel'
+import { TermsSheet } from '../../components/TermsSheet'
+import { PrepLinks } from './PrepLinks'
 
 export function FixBook() {
   const { itemId = '', placeId = '' } = useParams()
@@ -44,11 +47,13 @@ export function FixBook() {
   const [slot, setSlot] = useState<Date | null>(null)
   const [sessionIndex, setSessionIndex] = useState(0)
   const [agreed, setAgreed] = useState(false)
+  const [termsOpen, setTermsOpen] = useState(false)
 
   if (!item || !place) return <Navigate to="/myaccount/orders" replace />
   const guard = fixGuard(store, item, now)
   if (guard) return <Navigate to={guard} replace />
   const isTailor = place.kind === 'tailor'
+  const walkIn = isWalkIn(place)
   const chosen = alterations[item.id] ?? []
   if (isTailor && !chosen.length) return <Navigate to={`/fix/${item.id}`} replace />
   const factor = isTailor ? tailorPriceFactor(place) : 1
@@ -81,11 +86,12 @@ export function FixBook() {
     navigate(`/fix/${item.id}/done/${booking.id}`, { replace: true })
   }
 
-  const cta = isTailor ? t('book.cta') : place.kind === 'repair' ? t('book.ctaRepair') : t('book.ctaDiy')
+  const cta = isTailor ? t('book.cta') : walkIn ? t('book.ctaRepair') : t('book.ctaDiy')
+  const title = isTailor ? t('book.title') : walkIn ? t('book.titleVisit') : t('book.titleDiy')
 
   return (
     <div className="flow">
-      <FlowBar title={isTailor ? t('book.title') : t('book.titleDiy')} progress={0.8} />
+      <FlowBar title={title} progress={0.8} />
       <div className="flow__body flow__body--split">
         <div className="book-main">
           <div className="place-head">
@@ -144,7 +150,8 @@ export function FixBook() {
             </>
           ) : (
             <>
-              <h2 className="h4 book-label">{t('book.session')}</h2>
+              <h2 className={`h4 book-label${walkIn ? ' book-label--tight' : ''}`}>{walkIn ? t('book.sessionVisit') : t('book.session')}</h2>
+              {walkIn && <p className="muted small book-walkin">{t('book.walkIn')}</p>}
               <div className="choice-list">
                 {diySessions.map((x, i) => (
                   <label key={x.start.toISOString()} className={`choice-row${i === sessionIndex ? ' is-checked' : ''}`}>
@@ -153,12 +160,14 @@ export function FixBook() {
                       <span className="block strong">
                         {relativeDay(x.start, now, lang)} · {time(x.start, lang)}–{time(x.end, lang)}
                       </span>
-                      <span className="block muted small">{x.seatsLeft === null ? t('card.dropIn') : t('card.seats', { count: x.seatsLeft })}</span>
+                      {x.seatsLeft !== null && <span className="block muted small">{t('card.seats', { count: x.seatsLeft })}</span>}
                     </span>
                     {i === sessionIndex && <Icon name="check" size={20} />}
                   </label>
                 ))}
               </div>
+              <h2 className="h4 book-label">{t('done.prepare')}</h2>
+              <PrepLinks itemId={item.id} />
             </>
           )}
         </div>
@@ -194,13 +203,26 @@ export function FixBook() {
           <label className="check-row-sm">
             <input type="checkbox" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} />
             <span className="checkbox checkbox--sm" />
-            <span>{t('book.notice')}</span>
+            <span>
+              {t('book.notice')}{' '}
+              <button
+                type="button"
+                className="text-link terms-link"
+                onClick={(e) => {
+                  e.preventDefault()
+                  setTermsOpen(true)
+                }}
+              >
+                {t('book.terms')}
+              </button>
+            </span>
           </label>
           <button className="btn btn--primary btn--block btn--fit" disabled={!ready} onClick={confirm}>
             {cta}
           </button>
         </aside>
       </div>
+      <TermsSheet open={termsOpen} onClose={() => setTermsOpen(false)} />
     </div>
   )
 }

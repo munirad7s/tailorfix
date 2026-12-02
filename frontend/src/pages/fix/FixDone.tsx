@@ -11,6 +11,7 @@ import { ImpactTiles } from '../../components/ImpactTiles'
 import { Icon } from '../../components/Icon'
 import { Qr } from '../../components/Qr'
 import { Logo } from '../../components/Logo'
+import { PrepLinks } from './PrepLinks'
 
 export function FixDone() {
   const { itemId = '', bookingId = '' } = useParams()
@@ -20,6 +21,8 @@ export function FixDone() {
   const booking = store.bookingById(bookingId)
   const item = itemById(itemId)
   const [fresh] = useState(() => booking && Date.now() - new Date(booking.createdAt).getTime() < 60_000)
+  const walletKey = `tfx-wallet-${bookingId}`
+  const [inWallet, setInWallet] = useState(() => localStorage.getItem(walletKey) === '1')
   if (!booking || !item) return <Navigate to="/myaccount/orders" replace />
   const place = booking.placeId ? placeById(booking.placeId) : undefined
   const start = booking.start ? new Date(booking.start) : null
@@ -74,6 +77,17 @@ export function FixDone() {
         </div>
 
         <div className="done__actions">
+          <button
+            className={`btn ${inWallet ? 'btn--secondary' : 'btn--primary'} wallet-btn`}
+            aria-pressed={inWallet}
+            onClick={() => {
+              localStorage.setItem(walletKey, '1')
+              setInWallet(true)
+            }}
+          >
+            <Icon name={inWallet ? 'check' : 'wallet'} size={20} />
+            {inWallet ? t('done.walletAdded') : t('done.wallet')}
+          </button>
           {place && start && end && (
             <button
               className="btn btn--secondary"
@@ -103,6 +117,13 @@ export function FixDone() {
             </a>
           )}
         </div>
+
+        {!isTailor && (
+          <section className="done__prep">
+            <h2 className="h3">{t('done.prepare')}</h2>
+            <PrepLinks itemId={item.id} />
+          </section>
+        )}
 
         <section className="done__impact">
           <h2 className="h3">{t('done.impact')}</h2>

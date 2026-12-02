@@ -15,6 +15,7 @@ import { FixDiy } from './pages/fix/FixDiy'
 import { FixBook } from './pages/fix/FixBook'
 import { FixDone } from './pages/fix/FixDone'
 import { FixVideo, FixVideos } from './pages/fix/FixVideos'
+import { FixGuide } from './pages/fix/FixGuide'
 
 const FixPlaces = lazy(() => import('./pages/fix/FixPlaces').then((m) => ({ default: m.FixPlaces })))
 
@@ -50,6 +51,7 @@ export default function App() {
         <Route path="/fix/:itemId/diy/class" element={<FixPlaces mode="class" />} />
         <Route path="/fix/:itemId/videos" element={<FixVideos />} />
         <Route path="/fix/:itemId/video/:guideId" element={<FixVideo />} />
+        <Route path="/fix/:itemId/guide" element={<FixGuide />} />
         <Route path="/fix/:itemId/book/:placeId" element={<FixBook />} />
         <Route path="/fix/:itemId/done/:bookingId" element={<FixDone />} />
         <Route path="*" element={<Navigate to="/myaccount/orders" replace />} />

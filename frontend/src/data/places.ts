@@ -106,6 +106,10 @@ export function tailorOffer(place: Place, now: Date): TailorOffer {
 
 export type Session = { start: Date; end: Date; seatsLeft: number | null }
 
+export function isWalkIn(place: Place): boolean {
+  return place.kind === 'repair' || place.kind === 'workshop'
+}
+
 function atTime(day: Date, time: string): Date {
   const [h, m] = time.split(':').map(Number)
   const d = new Date(day)
@@ -160,7 +164,6 @@ export function sessions(place: Place, now: Date, horizonDays = 75): Session[] {
     .slice(0, 8)
     .map((s) => ({
       ...s,
-      seatsLeft:
-        place.kind === 'repair' ? null : Math.max(2, Math.round(seededBetween(`${place.id}:${s.start.toISOString()}`, 0, 7))),
+      seatsLeft: isWalkIn(place) ? null : Math.max(2, Math.round(seededBetween(`${place.id}:${s.start.toISOString()}`, 0, 7))),
     }))
 }
