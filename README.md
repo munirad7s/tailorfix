@@ -21,10 +21,13 @@ A clickable copy of the zalando.de customer account (laptop and phone layout, En
 URL switches for user tests: `?reset` (fresh demo state), `?nudge=soft` (neutral buttons for an A/B comparison, `?nudge=strong` back), `?lang=de` / `?lang=en`.
 
 Numbers and assumptions (also in `frontend/src/data/`):
-- CO₂e per fix **1.2 kg**: avoided return parcel (524 g transport + 32 g handling) plus the avoided re-delivery of another size (866 g + 32 g), minus about 250 g for the alteration. Source: Fraunhofer ISI / Öko-Institut study for bevh (2023). Equivalents: 8 g per phone charge (EPA), 231 g per km by petrol car (UBA), 95 g per cup of coffee (ADEME), about 100 g per minute of hot shower.
-- **40 minutes** saved per fix (packing, parcel-shop trip, re-ordering): working assumption.
-- **€20** covered by Zalando: business-case working assumption (cost of a return about €11, plus the kept sale).
-- Alteration prices from our tailor interviews (shortening trousers from €10–15, jackets about €35), varied per tailor.
+- CO₂e per fix **1.2 kg**, counted as "return and re-order of another size avoided": return parcel (524 g transport + 32 g handling) plus re-delivery (866 g + 32 g), minus about 250 g for the alteration (our estimate, no published figure; it holds if people walk, cycle or take the tram). Source: Fraunhofer ISI (Gotsch et al., Oct 2023) for bevh, OeNO study, pp. 10–11 and Tab. 7–8. Conservative: packaging (333 g) and the online part of the re-order (63 g) are left out. If the customer would only have returned the item, about 0.3 kg is saved.
+- Equivalents: 7 g per phone charge (EPA 0.019 kWh per charge × UBA 344 g/kWh, German grid 2025), 231 g per km by petrol car (UBA 2024: 165 g per person-km × 1.4 people), 95 g per cup of coffee (ADEME Impact CO2: 635 g per litre, 150 ml cup).
+- **40 minutes** saved per fix (packing, parcel-shop trip, re-ordering): working assumption, no study measures it; to be checked in the user tests.
+- **€20** covered by Zalando: business-case working assumption. A return costs a retailer roughly €3–20 per item depending on study and category (Uni Bamberg 2022: €2.85 transport and handling; EHI 2023: €5–10 on average), plus the lost sale.
+- Alteration prices: tailor interviews, checked on 02.12.2026 against 7 published price lists in Nürnberg and Fürth and 5 in other German cities (most are "from" prices), varied per tailor by ±15–20 %.
+- DIY places: prices, dates and whether you drop in or register come from each place's own website (checked 02.12.2026). Free spots in sewing classes are simulated.
+- Sources for every number: [docs/feedback/2026-11-30-colin.md](docs/feedback/2026-11-30-colin.md#numbers).
 - Map data © OpenStreetMap contributors (ODbL), tiles by OpenFreeMap, walking routes by FOSSGIS OSRM. Font: Zalando Sans (SIL Open Font License). Product and scene photos are AI-generated. Video guides are embedded YouTube videos by their creators.
 
 Build: `cd frontend && pnpm install && pnpm build`; deploy: `npx wrangler deploy` (config in `frontend/wrangler.toml`).
@@ -32,7 +35,7 @@ Build: `cd frontend && pnpm install && pnpm build`; deploy: `npx wrangler deploy
 ## Why
 
 - Zalando customers return about **50 % of ordered items**; Zalando itself attributes about **a third** of returns to size and fit problems, a 2026 Deloitte survey of German consumers puts fit at roughly two thirds ([docs/02-business-case.md](docs/02-business-case.md)).
-- Each return costs the platform money (industry figures: 5 to 20 EUR per returned item) and the sale is lost. Many fit problems ("trousers 3 cm too long", "waist slightly loose") are a 15 to 35 EUR job for a tailor around the corner.
+- Each return costs the platform money (published figures: roughly 3 to 20 EUR per returned item, depending on study and category) and the sale is lost. Many fit problems ("trousers 3 cm too long", "waist slightly loose") are a 15 to 35 EUR job for a tailor around the corner.
 - Zalando already works on the problem from the other side (size advice, body measurement, virtual fitting room) and piloted a repair service in Berlin in 2021 ("Care & Repair", paused). TailorFix targets the moment those tools missed: the return intent itself.
 
 The feature creates a new three-sided transaction between **shoppers**, **brand partners** and **local tailors** on top of Zalando's existing partner platform. Details, assumptions and sources: [docs/01-problem-and-idea.md](docs/01-problem-and-idea.md) and [docs/02-business-case.md](docs/02-business-case.md).
