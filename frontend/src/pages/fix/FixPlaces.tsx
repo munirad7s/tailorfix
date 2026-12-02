@@ -84,7 +84,14 @@ export function FixPlaces({ mode }: { mode: Mode }) {
           place,
           travel: estimateTravel(origin, place),
           primary: t('card.next', { date: relativeDay(next.start, now, lang), time: time(next.start, lang) }),
-          secondary: next.seatsLeft === null ? t('card.dropIn') : t('card.seats', { count: next.seatsLeft }),
+          secondary:
+            next.seatsLeft !== null
+              ? t('card.seats', { count: next.seatsLeft })
+              : place.access === 'walkIn'
+                ? t('card.dropIn')
+                : place.access === 'register'
+                  ? t('card.register')
+                  : '',
           priceLabel: covered ? (covered.youPay ? t('fix.youPay', { amount: money(covered.youPay, lang) }) : t('fix.freeForYou')) : l(place.price!),
           free: !covered || covered.youPay === 0,
           sortSoon: next.start.getTime(),
@@ -231,7 +238,7 @@ export function FixPlaces({ mode }: { mode: Mode }) {
                       </span>
                       <TravelLabel travel={travelFor(r)} />
                     </div>
-                    <p className="place-card__secondary">{r.secondary}</p>
+                    {r.secondary && <p className="place-card__secondary">{r.secondary}</p>}
                     {on && (
                       <button
                         className="btn btn--primary btn--block place-card__cta"

@@ -385,37 +385,8 @@
    "de": "Kostenlos"
   },
   "priceEur": null,
-  "website": "https://www.nuernberg.de/internet/kuf_kultur/repaircafe.html"
- },
- {
-  "id": "web-nbg-repaircafe-geiza-langwasser",
-  "kind": "repair",
-  "name": "Repair Café Langwasser",
-  "city": "Nürnberg",
-  "address": "Glogauer Straße 56, 90473 Nürnberg",
-  "lat": 49.401286,
-  "lon": 11.136471,
-  "rules": [
-   {
-    "type": "monthly",
-    "nth": 3,
-    "day": 6,
-    "start": "11:00",
-    "end": "15:00",
-    "months": [
-     1,
-     4,
-     7,
-     10
-    ]
-   }
-  ],
-  "price": {
-   "en": "Free",
-   "de": "Kostenlos"
-  },
-  "priceEur": null,
-  "website": "https://www.nuernberg.de/internet/geiza/repaircafe.html"
+  "website": "https://www.nuernberg.de/internet/kuf_kultur/repaircafe.html",
+  "access": "register"
  },
  {
   "id": "web-nbg-naehwerkstatt-loni-uebler-haus",
@@ -440,7 +411,18 @@
    "de": "7 €"
   },
   "priceEur": 7,
-  "website": "https://www.kuf-kultur.de/loni"
+  "website": "https://www.kuf-kultur.de/loni",
+  "access": "walkIn",
+  "closed": [
+   [
+    "2026-12-22",
+    "2027-01-05"
+   ],
+   [
+    "2027-02-08",
+    "2027-02-09"
+   ]
+  ]
  },
  {
   "id": "web-nbg-naehtreff-auf-aeg",
@@ -455,19 +437,21 @@
     "type": "dates",
     "dates": [
      "2026-12-12",
-     "2027-01-16",
-     "2027-02-13"
+     "2027-01-30",
+     "2027-02-27",
+     "2027-03-13"
     ],
     "start": "10:30",
     "end": "13:30"
    }
   ],
   "price": {
-   "en": "Free",
-   "de": "Kostenlos"
+   "en": "Free (donation welcome)",
+   "de": "Kostenlos (Spende erbeten)"
   },
   "priceEur": null,
-  "website": "https://www.kuf-kultur.de"
+  "website": "https://www.kuf-kultur.de",
+  "access": "walkIn"
  },
  {
   "id": "web-nbg-naehtreff-langwasser",
@@ -492,32 +476,18 @@
    "de": "Kostenlos"
   },
   "priceEur": null,
-  "website": "https://www.kuf-kultur.de"
- },
- {
-  "id": "web-nbg-naehtreff-zeltnerschloss",
-  "kind": "workshop",
-  "name": "Nähtreff im Kulturladen Zeltnerschloss",
-  "city": "Nürnberg",
-  "address": "Gleißhammerstraße 6, 90480 Nürnberg",
-  "lat": 49.447481,
-  "lon": 11.109407,
-  "rules": [
-   {
-    "type": "weekly",
-    "days": [
-     3
-    ],
-    "start": "10:00",
-    "end": "12:00"
-   }
-  ],
-  "price": {
-   "en": "Free",
-   "de": "Kostenlos"
-  },
-  "priceEur": null,
-  "website": "https://www.kuf-kultur.de"
+  "website": "https://www.kuf-kultur.de",
+  "access": "walkIn",
+  "closed": [
+   [
+    "2026-12-22",
+    "2027-01-05"
+   ],
+   [
+    "2027-02-08",
+    "2027-02-09"
+   ]
+  ]
  },
  {
   "id": "web-nbg-naehwerkstatt-sozialidee",
@@ -533,8 +503,8 @@
     "days": [
      3
     ],
-    "start": "13:00",
-    "end": "15:00"
+    "start": "13:15",
+    "end": "14:30"
    }
   ],
   "price": {
@@ -542,7 +512,8 @@
    "de": "Kostenlos"
   },
   "priceEur": null,
-  "website": null
+  "website": "https://www.stiftung-sozialidee.de/angebote/naeh-werkstatt",
+  "access": "register"
  },
  {
   "id": "web-nbg-course-bz",
@@ -561,7 +532,7 @@
      "2027-03-13"
     ],
     "start": "10:00",
-    "end": "13:00"
+    "end": "16:30"
    }
   ],
   "price": {
@@ -588,12 +559,22 @@
      3
     ],
     "start": "09:00",
-    "end": "10:00"
+    "end": "12:00"
+   },
+   {
+    "type": "weekly",
+    "days": [
+     1,
+     2,
+     3
+    ],
+    "start": "13:00",
+    "end": "16:00"
    }
   ],
   "price": {
-   "en": "€36 / hour",
-   "de": "36 € / Std."
+   "en": "€36 / hour, one-to-one",
+   "de": "36 € / Std., Einzelunterricht"
   },
   "priceEur": 36,
   "website": "http://www.naehschule-nuernberg.de/"
@@ -628,7 +609,8 @@
    "de": "Kostenlos"
   },
   "priceEur": null,
-  "website": "https://www.kofferfabrik.cc/repair-cafe.html"
+  "website": "https://www.kofferfabrik.cc/repair-cafe.html",
+  "access": "register"
  },
  {
   "id": "web-fue-repaircafe-tataa",
@@ -640,12 +622,24 @@
   "lon": 10.98676,
   "rules": [
    {
-    "type": "weekly",
-    "days": [
-     5
-    ],
+    "type": "monthly",
+    "nth": 4,
+    "day": 5,
     "start": "16:00",
-    "end": "18:00"
+    "end": "18:00",
+    "months": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ]
    }
   ],
   "price": {
@@ -653,7 +647,8 @@
    "de": "Kostenlos"
   },
   "priceEur": null,
-  "website": "https://www.reparatur-initiativen.de/iska-nuernberg"
+  "website": "https://www.iska-nuernberg.de/fzf/repaircafe.html",
+  "access": "register"
  },
  {
   "id": "web-fue-fablab-textilelab",
@@ -684,61 +679,8 @@
    "de": "Spende"
   },
   "priceEur": null,
-  "website": "https://www.fablab-nuernberg.de/veranstaltungen/textilelab"
- },
- {
-  "id": "web-fue-naehtreff-muetterzentrum",
-  "kind": "class",
-  "name": "Kreativ Nähen – offener Nähtreff",
-  "city": "Fürth",
-  "address": "Rosenstraße 16-20, 90762 Fürth",
-  "lat": 49.476782,
-  "lon": 10.986612,
-  "rules": [
-   {
-    "type": "dates",
-    "dates": [
-     "2026-12-04",
-     "2026-12-11",
-     "2027-01-15",
-     "2027-01-22"
-    ],
-    "start": "09:00",
-    "end": "12:00"
-   }
-  ],
-  "price": {
-   "en": "€9",
-   "de": "9 €"
-  },
-  "priceEur": 9,
-  "website": "https://www.muetterzentrum-fuerth.de/fuer-erwachsene.html"
- },
- {
-  "id": "web-fue-course-vhs",
-  "kind": "class",
-  "name": "vhs Fürth – Nähkurse",
-  "city": "Fürth",
-  "address": "Hirschenstraße 27-29, 90762 Fürth",
-  "lat": 49.474759,
-  "lon": 10.987602,
-  "rules": [
-   {
-    "type": "weekly",
-    "days": [
-     2
-    ],
-    "start": "17:30",
-    "end": "19:45",
-    "until": "2027-01-19"
-   }
-  ],
-  "price": {
-   "en": "€12",
-   "de": "12 €"
-  },
-  "priceEur": 12,
-  "website": "https://www.vhs-fuerth.de/p/kunst-kultur-kreativitaet/kuenstlerisches-gestalten/textiles-gestalten-477-CAT-KAT197"
+  "website": "https://www.fablab-nuernberg.de/veranstaltungen/textilelab",
+  "access": "walkIn"
  },
  {
   "id": "web-erl-zam-textilwerkstatt",
@@ -779,7 +721,8 @@
    "de": "Erster Besuch gratis"
   },
   "priceEur": null,
-  "website": "https://www.zam.haus/werkstatt/textil/"
+  "website": "https://www.zam.haus/oeffnungszeiten/",
+  "access": "walkIn"
  },
  {
   "id": "web-erl-fau-fablab",
@@ -796,15 +739,17 @@
      1
     ],
     "start": "17:00",
-    "end": "19:30"
+    "end": "19:30",
+    "until": "2027-02-01"
    }
   ],
   "price": {
-   "en": "Free",
-   "de": "Kostenlos"
+   "en": "Donation",
+   "de": "Spende"
   },
   "priceEur": null,
-  "website": "https://fablab.fau.de/tool/textilbearbeitung/"
+  "website": "https://fablab.fau.de/tool/textilbearbeitung/",
+  "access": "walkIn"
  },
  {
   "id": "web-erl-repaircafe-raumteiler",
@@ -816,11 +761,22 @@
   "lon": 10.94571,
   "rules": [
    {
-    "type": "monthly",
-    "nth": 1,
-    "day": 4,
+    "type": "dates",
+    "dates": [
+     "2026-12-03"
+    ],
     "start": "13:00",
     "end": "17:00"
+   },
+   {
+    "type": "dates",
+    "dates": [
+     "2027-01-18",
+     "2027-02-15",
+     "2027-03-15"
+    ],
+    "start": "15:00",
+    "end": "19:00"
    }
   ],
   "price": {
@@ -828,7 +784,8 @@
    "de": "Kostenlos"
   },
   "priceEur": null,
-  "website": "https://verbindungderwelten.de/repaircafe-raumteiler/"
+  "website": "https://verbindungderwelten.de/kooperationen/repaircafe-raumteiler/",
+  "access": "walkIn"
  },
  {
   "id": "web-erl-naehtreff-villa",
@@ -841,8 +798,8 @@
   "rules": [
    {
     "type": "biweekly",
-    "day": 3,
-    "anchor": "2026-12-02",
+    "day": 2,
+    "anchor": "2026-12-08",
     "start": "09:00",
     "end": "11:30"
    }
@@ -859,26 +816,25 @@
   "kind": "class",
   "name": "vhs Erlangen – Nähkurse",
   "city": "Erlangen",
-  "address": "Friedrichstraße 19-21, 91054 Erlangen",
-  "lat": 49.595587,
-  "lon": 11.007191,
+  "address": "Wilhelmstraße 2f, 91054 Erlangen",
+  "lat": 49.597551,
+  "lon": 11.024725,
   "rules": [
    {
     "type": "dates",
     "dates": [
      "2026-12-05",
-     "2027-01-16",
-     "2027-02-06"
+     "2027-01-16"
     ],
     "start": "10:00",
-    "end": "13:00"
+    "end": "15:00"
    }
   ],
   "price": {
-   "en": "€38",
-   "de": "38 €"
+   "en": "€38.10",
+   "de": "38,10 €"
   },
-  "priceEur": 38,
+  "priceEur": 38.1,
   "website": "https://www.vhs-erlangen.de/p/kultur/textiles-gestalten-480-CAT-KAT29"
  },
  {
@@ -891,18 +847,21 @@
   "lon": 11.003032,
   "rules": [
    {
-    "type": "monthly",
-    "nth": 2,
-    "day": 6,
-    "start": "10:00",
-    "end": "16:00"
+    "type": "dates",
+    "dates": [
+     "2027-01-16",
+     "2027-02-20",
+     "2027-03-13"
+    ],
+    "start": "09:30",
+    "end": "15:30"
    }
   ],
   "price": {
-   "en": "€160",
-   "de": "160 €"
+   "en": "€160 per weekend",
+   "de": "160 € pro Wochenende"
   },
   "priceEur": 160,
-  "website": "https://www.naehsalon-erlangen.de/"
+  "website": "https://www.naehsalon-erlangen.de/home/wochenendworkshop"
  }
 ]

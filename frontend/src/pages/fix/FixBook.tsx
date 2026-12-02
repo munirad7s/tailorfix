@@ -54,6 +54,7 @@ export function FixBook() {
   if (guard) return <Navigate to={guard} replace />
   const isTailor = place.kind === 'tailor'
   const walkIn = isWalkIn(place)
+  const reserve = place.kind === 'class' || place.access === 'register'
   const chosen = alterations[item.id] ?? []
   if (isTailor && !chosen.length) return <Navigate to={`/fix/${item.id}`} replace />
   const factor = isTailor ? tailorPriceFactor(place) : 1
@@ -86,8 +87,9 @@ export function FixBook() {
     navigate(`/fix/${item.id}/done/${booking.id}`, { replace: true })
   }
 
-  const cta = isTailor ? t('book.cta') : walkIn ? t('book.ctaRepair') : t('book.ctaDiy')
-  const title = isTailor ? t('book.title') : walkIn ? t('book.titleVisit') : t('book.titleDiy')
+  const cta = isTailor ? t('book.cta') : reserve ? t('book.ctaDiy') : t('book.ctaRepair')
+  const title = isTailor ? t('book.title') : reserve ? t('book.titleDiy') : t('book.titleVisit')
+  const accessHint = place.kind === 'class' ? null : walkIn ? t('book.walkIn') : place.access === 'register' ? t('book.register') : null
 
   return (
     <div className="flow">
@@ -150,8 +152,8 @@ export function FixBook() {
             </>
           ) : (
             <>
-              <h2 className={`h4 book-label${walkIn ? ' book-label--tight' : ''}`}>{walkIn ? t('book.sessionVisit') : t('book.session')}</h2>
-              {walkIn && <p className="muted small book-walkin">{t('book.walkIn')}</p>}
+              <h2 className={`h4 book-label${accessHint ? ' book-label--tight' : ''}`}>{reserve ? t('book.session') : t('book.sessionVisit')}</h2>
+              {accessHint && <p className="muted small book-walkin">{accessHint}</p>}
               <div className="choice-list">
                 {diySessions.map((x, i) => (
                   <label key={x.start.toISOString()} className={`choice-row${i === sessionIndex ? ' is-checked' : ''}`}>
