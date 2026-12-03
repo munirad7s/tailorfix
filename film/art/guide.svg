@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 240">
+  <rect x="16" y="0" width="184" height="240" rx="10" fill="var(--sf-c-teal)"/>
+  <rect x="0" y="10" width="182" height="230" rx="8" fill="var(--sf-paper)"/>
+  <rect x="0" y="10" width="20" height="230" rx="8" fill="#000" opacity="0.08"/>
+  <path d="M10 38a5 5 0 1 0 0.1 0zM10 78a5 5 0 1 0 0.1 0zM10 118a5 5 0 1 0 0.1 0zM10 158a5 5 0 1 0 0.1 0zM10 198a5 5 0 1 0 0.1 0z" fill="#8E9AA6"/>
+  <rect x="36" y="32" width="110" height="14" rx="7" fill="var(--sf-c-teal)"/>
+  <path d="M44 74L122 66L144 146L62 158Z" fill="var(--sf-c-rose)" opacity="0.5"/>
+  <path d="M44 74L122 66L144 146L62 158Z" fill="none" stroke="var(--sf-accent)" stroke-width="4" stroke-dasharray="10 7"/>
+  <rect x="36" y="178" width="110" height="8" rx="4" fill="var(--sf-ink)" opacity="0.25"/>
+  <rect x="36" y="196" width="80" height="8" rx="4" fill="var(--sf-ink)" opacity="0.25"/>
+  <rect x="36" y="214" width="56" height="8" rx="4" fill="var(--sf-ink)" opacity="0.25"/>
+  <rect x="130" y="10" width="52" height="230" fill="#000" opacity="0.06"/>
+</svg>

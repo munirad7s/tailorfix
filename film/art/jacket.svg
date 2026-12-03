@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 330">
+  <path d="M130 30V22a10 10 0 1 0 -10 -10" fill="none" stroke="#8E9AA6" stroke-width="6" stroke-linecap="round"/>
+  <path d="M130 26L40 60H220Z" fill="#C6955C"/>
+  <path d="M66 56L22 96L4 330H48L70 150Z" fill="#6B7A3A"/>
+  <path d="M194 56L238 96L256 330H212L190 150Z" fill="#6B7A3A"/>
+  <path d="M62 52Q130 40 198 52L214 330H46Z" fill="#7A8A44"/>
+  <path d="M100 48L130 112L160 48Q130 40 100 48Z" fill="#4F5A28"/>
+  <rect x="127" y="112" width="6" height="218" fill="#000" opacity="0.18"/>
+  <path d="M142 145a5 5 0 1 0 0.1 0zM142 190a5 5 0 1 0 0.1 0zM142 235a5 5 0 1 0 0.1 0zM142 280a5 5 0 1 0 0.1 0z" fill="var(--sf-c-coal)"/>
+  <rect x="72" y="214" width="44" height="34" rx="5" fill="#000" opacity="0.12"/>
+  <rect x="152" y="214" width="44" height="34" rx="5" fill="#000" opacity="0.12"/>
+  <rect x="4" y="312" width="44" height="18" rx="3" fill="#000" opacity="0.16"/>
+  <rect x="212" y="312" width="44" height="18" rx="3" fill="#000" opacity="0.16"/>
+  <path d="M174 48L198 52L214 330H174Z" fill="#000" opacity="0.12"/>
+  <path d="M194 56L238 96L256 330H212L190 150Z" fill="#000" opacity="0.12"/>
+</svg>

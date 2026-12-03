@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 280">
+  <path d="M110 30V22a10 10 0 1 0 -10 -10" fill="none" stroke="#8E9AA6" stroke-width="6" stroke-linecap="round"/>
+  <path d="M110 26L28 58H192Z" fill="#C6955C"/>
+  <path d="M56 54L24 92L18 250H46L60 140Z" fill="#6B7A3A"/>
+  <path d="M164 54L196 92L202 250H174L160 140Z" fill="#6B7A3A"/>
+  <path d="M52 50Q110 40 168 50L176 280H44Z" fill="#7A8A44"/>
+  <path d="M86 46L110 100L134 46Q110 40 86 46Z" fill="#4F5A28"/>
+  <rect x="107" y="100" width="6" height="180" fill="#000" opacity="0.18"/>
+  <path d="M122 125a5 5 0 1 0 0.1 0zM122 165a5 5 0 1 0 0.1 0zM122 205a5 5 0 1 0 0.1 0zM122 245a5 5 0 1 0 0.1 0z" fill="var(--sf-c-coal)"/>
+  <rect x="56" y="190" width="38" height="30" rx="5" fill="#000" opacity="0.12"/>
+  <rect x="128" y="190" width="38" height="30" rx="5" fill="#000" opacity="0.12"/>
+  <rect x="18" y="236" width="28" height="14" rx="3" fill="#000" opacity="0.16"/>
+  <rect x="174" y="236" width="28" height="14" rx="3" fill="#000" opacity="0.16"/>
+  <path d="M146 47L168 50L176 280H146Z" fill="#000" opacity="0.12"/>
+  <path d="M164 54L196 92L202 250H174L160 140Z" fill="#000" opacity="0.12"/>
+</svg>

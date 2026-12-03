@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 150">
+  <path d="M14 0H226a14 14 0 0 1 14 14V58a17 17 0 0 0 0 34V136a14 14 0 0 1 -14 14H14a14 14 0 0 1 -14 -14V92a17 17 0 0 0 0 -34V14a14 14 0 0 1 14 -14Z" fill="var(--sf-paper)"/>
+  <path d="M14 0H70V150H14a14 14 0 0 1 -14 -14V92a17 17 0 0 0 0 -34V14a14 14 0 0 1 14 -14Z" fill="var(--sf-accent)"/>
+  <path d="M70 8v14M70 32v14M70 56v14M70 80v14M70 104v14M70 128v14" stroke="var(--sf-ink)" stroke-width="3" opacity="0.3"/>
+  <path d="M30 62a12 12 0 1 0 0.1 0zM30 88a12 12 0 1 0 0.1 0z" fill="none" stroke="var(--sf-paper)" stroke-width="5"/>
+  <path fill-rule="evenodd" d="M96 26h30v30h-30zM104 34h14v14h-14zM178 26h30v30h-30zM186 34h14v14h-14zM96 96h30v30h-30zM104 104h14v14h-14zM138 26h10v10h-10zM156 36h10v10h-10zM138 56h10v10h-10zM166 66h10v10h-10zM146 76h10v10h-10zM188 76h10v10h-10zM138 96h10v10h-10zM168 96h10v10h-10zM156 116h10v10h-10zM188 106h20v10h-20zM198 126h10v10h-10zM106 66h20v10h-20z" fill="var(--sf-ink)"/>
+  <path d="M170 0H226a14 14 0 0 1 14 14V58a17 17 0 0 0 0 34V136a14 14 0 0 1 -14 14H170Z" fill="#000" opacity="0.06"/>
+</svg>

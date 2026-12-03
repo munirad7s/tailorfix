@@ -1,0 +1,305 @@
+{
+  "film": 1,
+  "meta": {
+    "title": "MAKE IT FIT",
+    "suffix": ".",
+    "pageTitle": "Make it fit: the return that never ships · TailorFix",
+    "lang": "en",
+    "byline": "A TailorFix film · December 2026",
+    "tagline": ["Too big? Don't send it back.", "Have it fitted around the corner."],
+    "description": "Make it fit: a button next to every Zalando return that sends clothes that are too big to a local tailor or repair café instead of back in a box.",
+    "links": [{ "label": "Try the prototype", "href": "https://tailorfix.adas.team", "primary": true }]
+  },
+  "look": {
+    "palette": "workshop",
+    "type": "grotesk",
+    "token": "heart",
+    "style": "matte gouache illustration with visible brush texture, simplified shapes, not photorealistic, soft light from the upper left, warm muted colours"
+  },
+  "art": {
+    "lead": {
+      "kit": "figure", "outfit": "plain", "top": "accent", "bottom": "denim", "hair": "curly", "hairColor": "black", "skin": "tan", "pose": "stand", "held": "phone",
+      "prompt": "a woman in her late twenties with dark curly shoulder-length hair, bright tomato-red knit sweater, dark blue jeans, white sneakers, holding a smartphone, friendly and curious, full figure standing"
+    },
+    "tailor": {
+      "kit": "figure", "outfit": "apron", "apron": "mustard", "top": "paper", "bottom": "coal", "hair": "short", "hairColor": "grey", "skin": "brown", "glasses": true, "held": "tool", "pose": "hip",
+      "prompt": "a tailor in his sixties with short grey hair and round glasses, mustard-yellow work apron over a white shirt, yellow measuring tape around his neck, holding large tailor's scissors, warm proud smile, full figure standing"
+    },
+    "retailer": {
+      "kit": "figure", "outfit": "suit", "top": "rose", "bottom": "coal", "tie": "mustard", "hair": "bob", "hairColor": "brown", "skin": "light", "pose": "stand",
+      "prompt": "a cheerful online fashion shop manager in her forties, brown bob haircut, dusty-rose blazer over a white t-shirt and dark trousers, holding a tablet, no logos, full figure standing"
+    },
+    "helper": {
+      "kit": "figure", "outfit": "overall", "top": "sage", "bottom": "denim", "hair": "bun", "hairColor": "white", "skin": "light", "pose": "stand",
+      "prompt": "a repair café volunteer in her seventies with white hair in a bun, sage-green cardigan over a cream blouse and dark trousers, holding a spool of red thread, kind encouraging smile, full figure standing"
+    },
+    "parcel": {
+      "svg": "art/parcel.svg", "h": 16,
+      "prompt": "a closed cardboard shipping box with brown packing tape and a white return label with a red header strip and a barcode, no readable words"
+    },
+    "jacket": {
+      "svg": "art/jacket.svg", "h": 34, "mount": "wall", "idle": "sway",
+      "prompt": "an olive-green cotton field jacket on a wooden hanger, clearly several sizes too big: very wide body, sleeves far too long, hanging limp"
+    },
+    "jacket-fit": {
+      "svg": "art/jacket-fit.svg", "h": 29, "mount": "wall", "idle": "sway", "cast": true,
+      "prompt": "the same olive-green cotton field jacket on the same wooden hanger, now tailored to fit: slimmer body, sleeves shortened to a neat length, crisp and tidy"
+    },
+    "machine": {
+      "svg": "art/machine.svg", "h": 34,
+      "prompt": "a vintage teal sewing machine with gold trim standing on a small wooden sewing table, a piece of rose-coloured fabric under the needle, a red thread spool on top"
+    },
+    "mannequin": {
+      "svg": "art/mannequin.svg", "h": 52,
+      "prompt": "a tailor's dress form in natural linen on a dark wooden tripod stand, a yellow measuring tape draped around its neck, a few red pins in the shoulder"
+    },
+    "van": {
+      "svg": "art/van.svg", "h": 30,
+      "prompt": "a dark blue delivery van seen exactly from the side, facing right, plain with no lettering and no logos, a mustard-yellow stripe along the side"
+    },
+    "fitbutton": { "svg": "art/fitbutton.svg", "h": 9, "mount": "air", "idle": "pulse" },
+    "voucher": { "svg": "art/voucher.svg", "h": 11, "mount": "air", "idle": "float" },
+    "guide": { "svg": "art/guide.svg", "h": 16 },
+    "spool": { "svg": "art/spool.svg", "h": 12, "idle": "bob" },
+    "printer": { "kit": "printer" },
+    "clock": { "kit": "clock" },
+    "window": { "kit": "window" },
+    "frame": { "kit": "frame" },
+    "plant": { "kit": "plant" },
+    "lamp": { "kit": "lamp" },
+    "phone": { "kit": "phone" },
+    "laptop": { "kit": "laptop" },
+    "signpost": { "kit": "signpost" },
+    "heart": { "kit": "heart", "idle": "float" },
+    "coins": { "kit": "coins" },
+    "bars": { "kit": "bars" },
+    "podium": { "kit": "podium" }
+  },
+  "chapters": [
+    {
+      "id": "open",
+      "scenes": [
+        {
+          "type": "title",
+          "props": [
+            { "art": "parcel", "x": 62 },
+            { "art": "lead", "x": 72 },
+            { "art": "jacket", "x": 82, "y": 30 },
+            { "art": "mannequin", "x": 91 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arrival",
+      "scenes": [
+        {
+          "type": "tableau",
+          "props": [
+            { "art": "lead", "x": 22 },
+            { "art": "parcel", "x": 42 },
+            { "art": "jacket", "x": 62, "y": 26 },
+            { "art": "window", "x": 84, "y": 42 },
+            { "art": "plant", "x": 88 }
+          ],
+          "beats": [
+            { "line": "The parcel is finally here.", "do": [{ "hop": "parcel" }, { "pose": "lead", "to": "cheer", "after": "line" }] },
+            { "line": "Inside is *the* jacket, the one you chose.", "do": [{ "enter": "jacket", "from": "pop" }] },
+            { "line": "You slip it on. The sleeves swallow your hands.", "do": [{ "zoom": "jacket" }, { "shake": "jacket", "after": "line" }] },
+            { "line": "*Too big.*", "big": true, "do": [{ "pose": "lead", "to": "shrug" }, { "unzoom": true }] }
+          ]
+        },
+        { "type": "statement", "text": "Almost right usually goes straight back in the box.", "sub": "Even when a few stitches would fix it." }
+      ]
+    },
+    {
+      "id": "return",
+      "heading": "The long way back",
+      "scenes": [
+        { "type": "chapter", "prop": { "art": "van", "h": 17 } },
+        {
+          "type": "tableau",
+          "props": [
+            { "art": "lead", "x": 16 },
+            { "art": "printer", "x": 34 },
+            { "art": "clock", "x": 46, "y": 48 },
+            { "art": "parcel", "x": 54 },
+            { "art": "van", "x": 78 },
+            { "art": "tailor", "x": 86 }
+          ],
+          "beats": [
+            { "line": "Return reason: *too big*. A label prints.", "do": [{ "glow": "printer" }, { "hop": "printer", "after": "line" }] },
+            { "line": "You tape the box and carry it to the drop-off.", "do": [{ "lift": "parcel", "y": 6 }, { "pose": "lead", "to": "carry" }] },
+            { "line": "A van takes it back across the country.", "do": [{ "exit": "van", "to": "right" }, { "exit": "parcel", "to": "right", "delay": 0.3 }] },
+            { "line": "Two streets away, a tailor never hears about it.", "do": [{ "enter": "tailor", "from": "right" }, { "pose": "tailor", "to": "shrug", "after": "line" }] }
+          ]
+        },
+        { "type": "grid", "count": 30, "keep": 3, "lines": ["So much in our wardrobes *almost* fits.", "Usually it goes back in a box.", "A few stitches could have kept it."] },
+        { "type": "statement", "text": "One return costs a retailer about €3 to €20.", "sub": "Per item. Estimates from EHI and the University of Bamberg." }
+      ]
+    },
+    {
+      "id": "button",
+      "heading": "One new button",
+      "scenes": [
+        { "type": "chapter", "prop": { "art": "fitbutton", "h": 14 } },
+        {
+          "type": "tableau",
+          "props": [
+            { "art": "lead", "x": 18 },
+            { "art": "phone", "x": 34 },
+            { "art": "fitbutton", "x": 54, "y": 32 },
+            { "art": "signpost", "x": 76 },
+            { "art": "clock", "x": 92, "y": 48 }
+          ],
+          "beats": [
+            { "line": "Now your orders page has a second button next to *Return*.", "do": [{ "glow": "phone" }] },
+            { "line": "*Make it fit.*", "big": true, "do": [{ "enter": "fitbutton", "from": "pop" }, { "glow": "fitbutton", "after": "line" }] },
+            { "line": "Pick what needs changing: shorter sleeves.", "do": [{ "hop": "fitbutton" }, { "pose": "lead", "to": "point" }] },
+            { "line": "Then choose: a tailor nearby, or do it yourself.", "do": [{ "enter": "signpost" }, { "nod": "signpost", "after": "line" }] }
+          ]
+        },
+        {
+          "type": "list", "heading": "How it works", "mark": "check",
+          "items": [
+            "Tap Make it fit instead of Return",
+            "Choose the alteration: sleeves, hem, waist",
+            "Pick a tailor or a repair café near you",
+            "Book a time and get a voucher",
+            "Zalando covers up to €20 of the fix"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tailor",
+      "heading": "The tailor next door",
+      "scenes": [
+        { "type": "chapter", "prop": "tailor" },
+        {
+          "type": "tableau",
+          "props": [
+            { "art": "lead", "x": 14 },
+            { "art": "voucher", "x": 26, "y": 44 },
+            { "art": "jacket", "x": 36, "y": 26 },
+            { "art": "tailor", "x": 52 },
+            { "art": "machine", "x": 70 },
+            { "art": "mannequin", "x": 89 }
+          ],
+          "beats": [
+            { "line": "You walk in with the jacket and a voucher on your phone.", "do": [{ "enter": "voucher", "from": "pop" }, { "glow": "voucher", "after": "line" }] },
+            { "line": "Pins, chalk, a careful look at the shoulders.", "do": [{ "nod": "tailor" }, { "zoom": "jacket", "after": "line" }] },
+            { "line": "The machine hums.", "do": [{ "shake": "machine" }, { "unzoom": true }] },
+            { "line": "A few days later, the sleeves end at your wrists.", "do": [{ "swap": "jacket", "art": "jacket-fit" }, { "pose": "lead", "to": "cheer", "after": "line" }] }
+          ]
+        },
+        { "type": "number", "value": 30, "label": "real tailors in Nürnberg, Fürth and Erlangen are on our prototype's map." }
+      ]
+    },
+    {
+      "id": "diy",
+      "heading": "Or do it yourself",
+      "scenes": [
+        { "type": "chapter", "prop": "helper" },
+        {
+          "type": "gallery", "line": "Rather sew it yourself? We help you get the skills:",
+          "items": [
+            { "art": "laptop", "caption": "video tutorials" },
+            { "art": "guide", "caption": "a workshop guide to print" },
+            { "art": "machine", "caption": "repair cafés", "h": 20 },
+            { "art": "spool", "caption": "sewing classes" }
+          ]
+        },
+        {
+          "type": "tableau",
+          "props": [
+            { "art": "helper", "x": 22 },
+            { "art": "lead", "x": 44 },
+            { "art": "frame", "x": 62, "y": 52 },
+            { "art": "machine", "x": 74 },
+            { "art": "lamp", "x": 92 },
+            { "art": "heart", "x": 44, "y": 70 }
+          ],
+          "beats": [
+            { "line": "At the repair café, the machines are shared.", "do": [{ "hop": "machine" }, { "pose": "lead", "to": "think", "after": "line" }] },
+            { "line": "A neighbour shows you the stitch.", "do": [{ "move": "helper", "x": 32 }, { "pose": "helper", "to": "point" }] },
+            { "line": "You leave with a jacket that fits and a skill you keep.", "do": [{ "pose": "lead", "to": "cheer" }, { "enter": "heart", "from": "pop", "after": "line" }] },
+            { "line": "Next time, *you* show someone.", "do": [{ "hop": "heart" }, { "nod": "helper" }] }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wins",
+      "heading": "Everyone wins",
+      "scenes": [
+        { "type": "chapter", "prop": { "art": "podium", "h": 16 } },
+        {
+          "type": "lineup", "art": "parcel", "count": 5, "odd": { "index": 3, "art": "lead" },
+          "beats": [
+            { "line": "Every return puts a parcel back on the road.", "do": [{ "shake": "row" }] },
+            { "line": "Every fix keeps one off it.", "do": [{ "hop": "odd" }, { "dim": "row", "after": "line" }] }
+          ]
+        },
+        { "type": "number", "value": 1.2, "decimals": 1, "suffix": " kg", "label": "CO₂e saved per fix: our estimate, built on Fraunhofer ISI figures." },
+        {
+          "type": "tableau",
+          "props": [
+            { "art": "lead", "x": 14 },
+            { "art": "tailor", "x": 36 },
+            { "art": "window", "x": 47, "y": 48 },
+            { "art": "retailer", "x": 60 },
+            { "art": "helper", "x": 84 }
+          ],
+          "beats": [
+            { "line": "You keep the jacket you chose, and now it fits.", "do": [{ "hop": "lead" }] },
+            { "line": "The tailor gets a new customer from the neighbourhood.", "do": [{ "pose": "tailor", "to": "cheer" }] },
+            { "line": "Zalando keeps the sale and skips the return.", "do": [{ "pose": "retailer", "to": "cheer" }] },
+            { "line": "The repair café gains one more regular.", "do": [{ "hop": "helper" }, { "pose": "helper", "to": "wave" }] }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "money",
+      "heading": "Money that stays",
+      "scenes": [
+        { "type": "chapter", "prop": "coins" },
+        {
+          "type": "tableau",
+          "room": 3,
+          "props": [
+            { "art": "van", "x": 18, "flip": true },
+            { "art": "coins", "x": 42 },
+            { "art": "frame", "x": 56, "y": 50 },
+            { "art": "bars", "x": 64 },
+            { "art": "retailer", "x": 84 }
+          ],
+          "beats": [
+            { "line": "A return spends money on a round trip.", "do": [{ "shake": "van" }] },
+            { "line": "A fix spends it two streets away, at the tailor's.", "do": [{ "enter": "coins", "from": "above" }, { "exit": "van", "to": "left" }, { "hop": "coins", "after": "line" }] },
+            { "line": "The sale stays booked.", "do": [{ "grow": "bars", "to": 1.3 }, { "glow": "bars" }] },
+            { "line": "That is *revenue kept*, not refunded.", "do": [{ "pose": "retailer", "to": "cheer" }] }
+          ]
+        },
+        {
+          "type": "list", "heading": "Who wins", "mark": "highlight",
+          "items": [
+            "You: the piece you loved, in your size",
+            "Tailors: new customers and paid local work",
+            "Zalando: the sale stays, the return never ships",
+            "Your street: cafés, classes, shared skills",
+            "The air: one parcel fewer on the road"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "scenes": [
+        { "type": "statement", "text": "The best return is the one that never ships.", "serif": true },
+        { "type": "outro", "lines": ["Make it fit. Keep it. Wear it."], "cast": ["lead", "tailor", "retailer", "helper", "jacket-fit"] }
+      ]
+    }
+  ]
+}
