@@ -25,6 +25,8 @@ Per item. Estimates from EHI and the University of Bamberg.
 
 Now your orders page has a second button next to *Return*. *Make it fit.* Pick what needs changing: shorter sleeves. Then choose: a tailor nearby, or do it yourself.
 
+This is the prototype, running on a phone. From *too big* to a booked fitting, without a box. Zalando pays its share of the fix.
+
 **How it works**
 
 - Tap Make it fit instead of Return
@@ -79,3 +81,5 @@ A return spends money on a round trip. A fix spends it two streets away, at the 
 Make it fit. Keep it. Wear it.
 
 [Try the prototype](https://tailorfix.adas.team)
+
+[Watch the phone demo](https://tailorfix.adas.team/demo/make-it-fit.mp4)

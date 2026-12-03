@@ -581,6 +581,7 @@ class SceneCtx {
     this.caps = [];
     this.images = [];
     this.loops = [];
+    this.videos = [];
     this.dur = 0;
 
     const look = film.data.look;
@@ -721,6 +722,24 @@ class SceneCtx {
     if (def.kind === 'svg') {
       holder.innerHTML = def.svg;
       if (def.rig && !prop.joints) this.bindRig(prop, holder, def.rig);
+    } else if (def.kind === 'video') {
+      // the poster stays underneath: the video shows only once it really plays
+      const img = make('img', 'sf-art__img', holder);
+      img.alt = '';
+      img.decoding = 'async';
+      img.draggable = false;
+      this.images.push({ img, src: def.src });
+      const s = def.screen || { x: 0, y: 0, w: 100, h: 100, r: 0 };
+      const video = make('video', 'sf-art__video', holder);
+      video.muted = true;
+      video.loop = true;
+      video.playsInline = true;
+      video.preload = 'none';
+      video.disablePictureInPicture = true;
+      video.setAttribute('aria-hidden', 'true');
+      Object.assign(video.style, { left: `${s.x}%`, top: `${s.y}%`, width: `${s.w}%`, height: `${s.h}%`, borderRadius: `${s.r}% / ${(s.r * (s.w / s.h) * def.ratio).toFixed(3)}%` });
+      video.addEventListener('playing', () => video.classList.add('is-playing'));
+      this.videos.push({ video, clips: def.video });
     } else {
       const srcs = def.frames || [def.src];
       holder.frames = srcs.map((src, i) => {
@@ -736,6 +755,29 @@ class SceneCtx {
     }
     prop.arts[artId] = holder;
     return holder;
+  }
+
+  // a video gets its files when its scene comes near, and plays only while the scene is on screen
+  prepareVideos() {
+    for (const v of this.videos) {
+      if (v.ready) continue;
+      v.ready = true;
+      for (const clip of v.clips) {
+        const source = make('source', '', v.video);
+        source.src = clip;
+        source.type = /\.webm$/i.test(clip) ? 'video/webm' : 'video/mp4';
+      }
+      v.video.preload = 'auto';
+    }
+  }
+
+  playVideos(on) {
+    for (const v of this.videos) {
+      if (!on) { v.video.pause(); continue; }
+      this.prepareVideos();
+      const started = v.video.play();
+      if (started) started.catch(() => {});
+    }
   }
 
   // frames with a `loop` play by themselves: one picture every 1 / loop seconds
@@ -1783,7 +1825,7 @@ class Film {
     this.overlay = make('div', 'sf-overlay', document.body);
     this.token = make('div', 'sf-token', this.stage);
     this.token.innerHTML = `<div class="sf-token__in">${d.look.tokenSvg}</div>`;
-    make('div', 'sf-grain', this.stage);
+    if (d.look.grain !== false) make('div', 'sf-grain', this.stage);
     this.curtain = make('div', 'sf-curtain', this.stage);
 
     const hud = make('header', 'sf-hud', document.body);
@@ -1885,6 +1927,7 @@ class Film {
     for (let i = Math.max(0, index - 1); i <= Math.min(this.scenes.length - 1, index + 2); i++) {
       const sc = this.scenes[i];
       if (!sc.loading) {
+        sc.prepareVideos();
         sc.loading = Promise.all(sc.images.map((it) => {
           it.img.src = it.src;
           return it.img.decode ? it.img.decode().catch(() => {}) : Promise.resolve();
@@ -1909,6 +1952,8 @@ class Film {
         sc.active = active;
         sc.root.style.display = active ? 'block' : 'none';
         if (active) this.loadImages(i); else sc.tl.render(t - sc.T0);
+        // while the gate seeks frame by frame the poster stands in for the video
+        if (sc.videos.length) sc.playVideos(active && !this.seeking);
       }
       // a scene owns the screen from just after its start, so a stop that sits
       // on a boundary still belongs to the scene that has just ended
@@ -2180,6 +2225,7 @@ class Film {
     this.jump = null;
     window.scrollTo(0, tt * this.pxPerSec);
     this.t = this.target = tt;
+    if (!this.seeking) for (const sc of this.scenes) if (sc.videos.length) sc.playVideos(false);
     this.seeking = true;
     this.render(tt);
     this.tickLoops(0);

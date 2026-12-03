@@ -18,5 +18,6 @@ distributed by the Fontsource project (https://fontsource.org).
 | inter.woff2 | Inter | The Inter Project Authors (github.com/rsms/inter) |
 | syne.woff2 | Syne | The Syne Project Authors (gitlab.com/bonjour-monde/fonderie/syne-typeface) |
 | geist.woff2 | Geist | The Geist Project Authors (github.com/vercel/geist-font) |
+| zalando-sans.woff2, zalando-sans-italic.woff2 | Zalando Sans (Reserved Font Name “Zalando”; the unmodified Latin subsets served by Google Fonts) | The Zalando Sans Project Authors (github.com/zalando/sans) |
 | readex-pro-arabic.woff2 | Readex Pro (Arabic subset, served as "SF Arabic Sans") | The Readex Pro Project Authors (github.com/ThomasJockin/readexpro) |
 | noto-naskh-arabic.woff2 | Noto Naskh Arabic (Arabic subset, served as "SF Arabic Naskh") | The Noto Project Authors (github.com/notofonts/arabic) |

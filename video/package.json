@@ -1,0 +1,38 @@
+{
+  "name": "tailorfix-video",
+  "version": "1.0.0",
+  "description": "The TailorFix prototype on a phone, rendered with Remotion",
+  "repository": {},
+  "license": "UNLICENSED",
+  "engines": {
+    "node": "^20.19.0 || ^22.13.0 || >=24"
+  },
+  "private": true,
+  "dependencies": {
+    "@remotion/cli": "4.0.548",
+    "@remotion/fonts": "4.0.548",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.548"
+  },
+  "devDependencies": {
+    "@remotion/eslint-config-flat": "4.0.548",
+    "@types/react": "19.3.0",
+    "@types/web": "0.0.166",
+    "eslint": "10.15.0",
+    "playwright-core": "^1.65.2",
+    "prettier": "3.8.1",
+    "typescript": "5.9.3"
+  },
+  "scripts": {
+    "dev": "remotion studio",
+    "build": "remotion bundle",
+    "upgrade": "remotion upgrade",
+    "lint": "eslint src && tsc",
+    "capture": "node scripts/capture.mjs",
+    "render": "remotion render Screen out/screen.mp4 --codec=h264 --crf=26 && remotion still PhonePoster out/poster.png --image-format=png && remotion render Showcase out/make-it-fit-showcase.mp4 --codec=h264 --crf=22"
+  },
+  "allowScripts": {
+    "esbuild": false
+  }
+}

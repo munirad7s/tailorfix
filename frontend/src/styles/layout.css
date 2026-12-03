@@ -336,6 +336,7 @@
 .flow__body--split {
   max-width: calc(var(--z-content) + 2 * var(--z-margin));
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--z-space-l);
 }
 @media (min-width: 64rem) {
