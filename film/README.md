@@ -14,4 +14,13 @@ node <skill>/scripts/film.mjs verify film   # build into film/dist and play it o
 node <skill>/scripts/film.mjs serve film    # http://127.0.0.1:4173/
 ```
 
+Live at https://tailorfix.adas.team/film/ : the built film is copied into the prototype's public
+folder and goes out with every deploy. After changing `film.json`:
+
+```
+node <skill>/scripts/film.mjs verify film
+rsync -a --delete film/dist/ frontend/public/film/
+cd frontend && pnpm build && npx wrangler deploy
+```
+
 Numbers in the film and their sources: `docs/feedback/2026-11-30-colin.md` (Numbers).
